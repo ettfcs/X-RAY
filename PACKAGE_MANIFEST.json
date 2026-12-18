@@ -9,8 +9,8 @@
   "files": [
     {
       "path": "CHANGELOG.md",
-      "sha256": "346a550c3ec23e4e626eeab32587ce3a351ad774db6cf564216303573711245a",
-      "bytes": 35092
+      "sha256": "e6f97ea4c4a2ad35a8dae08e28274d0135031d2d820b355fd9a25c3617b2c8cf",
+      "bytes": 37982
     },
     {
       "path": "KNOWN_LIMITS.md",
@@ -34,13 +34,13 @@
     },
     {
       "path": "START_HERE.md",
-      "sha256": "a7e884a14bb112a283d9cd3a8dd84dea1a14c157e9dfa336b3cd2ad135a0aa0f",
-      "bytes": 9914
+      "sha256": "cb32abb4f316b746ef1b5afbdcaea09f874e956023c42e6b1769e04f5dc3afb0",
+      "bytes": 10306
     },
     {
       "path": "agents/xray-stage.md",
-      "sha256": "149de64989eae42f4f8e17f8b81f6d344001ce9c303a0d77097252bda8486ef9",
-      "bytes": 1467
+      "sha256": "7541e0b4c8b739e8a08aef88241bdf6d1ec148cc1f9780051a2af60849d3058d",
+      "bytes": 1726
     },
     {
       "path": "bin/xray",
@@ -59,8 +59,8 @@
     },
     {
       "path": "common/02_INVESTIGATION_PARTITIONING.md",
-      "sha256": "40bde36492c2f382163e1c2f0ffe68d45059d95f23b647e7a5716cff554300d3",
-      "bytes": 3087
+      "sha256": "0c6b1c02906708de05b996c149f9cb19dc31a558c864394c2c2e1324e4de08e3",
+      "bytes": 3455
     },
     {
       "path": "common/03_SESSION_AND_HANDOFF_PROTOCOL.md",
@@ -69,8 +69,8 @@
     },
     {
       "path": "common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md",
-      "sha256": "75426adf1bf04557ee801dc607dc8accd0623c7e8cb0b1bb1bac246135deba36",
-      "bytes": 11204
+      "sha256": "d49eb9a7a4634ad29bc33a28971a10945e6bc9313ea92215bba2375bb83c1ebc",
+      "bytes": 16058
     },
     {
       "path": "common/05_GATE_AND_AUTHORITY.md",
@@ -104,28 +104,28 @@
     },
     {
       "path": "common/11_PROFILES_AND_CONTEXT_BUDGET.md",
-      "sha256": "765f94756c5c95ed39a4d22f3ba14051ecb6da5099f269e0eb1732ed194d5ebd",
-      "bytes": 6922
+      "sha256": "bc9952c06fa49aaf697a2a57a4a1c6390e012834eb433ace88f0b748da826541",
+      "bytes": 7564
     },
     {
       "path": "common/12_AUDIT_AREAS.md",
-      "sha256": "cc0fafc2bc1b8720bc5ec60d9435b37adc87ed2f7cfc0ef9444201e1799fab4c",
-      "bytes": 19509
+      "sha256": "f08d83b03a80abdc688a083c6fa79e0326597ef71ab90300b0712a4358d46cfb",
+      "bytes": 19741
     },
     {
       "path": "common/CORE_BRIEF.md",
-      "sha256": "6aabdbab7a17f8dc73be56b743c8465027e2d8114a95746fa190a5f5bf8ffd21",
-      "bytes": 8495
+      "sha256": "e200828642ba7f5c23f715718f9e3b9e9afae82bf5bb3f2bc1f7e64dfb346a8a",
+      "bytes": 8707
     },
     {
       "path": "docs/ALL_PROMPTS_ONE_FILE.md",
-      "sha256": "9185b3c440306367435f596e969f75528e466d5fdfe13284799c1d3658a0b47d",
-      "bytes": 242471
+      "sha256": "8819685caa880a5656d22ef8cba728073f734433b6260a5f7cfc365a9b7db7a7",
+      "bytes": 255977
     },
     {
       "path": "docs/COMMANDS.md",
-      "sha256": "ace0779d8224420b5f34c040dd7a0b83f56010c5ebe8711f2a0db736d14f96f1",
-      "bytes": 5316
+      "sha256": "98a6c564a845fad64c63ca9cde29ad23a9ddb08d191aa7c4d02d38d9b495bf60",
+      "bytes": 5402
     },
     {
       "path": "docs/DATA_AUTHORITY_AND_PLACEMENT.md",
@@ -769,28 +769,28 @@
     },
     {
       "path": "orchestrator/AUTOPILOT.md",
-      "sha256": "91385927189cc27933db5833b6fd3eda4b6be21762bac9b3dee341e51bd951f7",
-      "bytes": 6692
+      "sha256": "2a1ebe3ddf02df6f42b56ff93f53ec3146aadb3d6b71e00e21043179a118e4ee",
+      "bytes": 7915
     },
     {
       "path": "orchestrator/MASTER_ORCHESTRATOR.md",
-      "sha256": "72a0caef7f510dc6d5c2271cbaeb82692f5cbb268544d4949c4a7f5183931bac",
-      "bytes": 12251
+      "sha256": "3959ac175d070191e6dda1752472a2055a7940bd68db6f07bab2311fe313940e",
+      "bytes": 12480
     },
     {
       "path": "phases/00_PRODUCT_TRUTH.md",
-      "sha256": "af60a0b03d85ef485e792f625f8ac0205871065327f66146f5b4406363ff763b",
-      "bytes": 12051
+      "sha256": "5d543a710472dde1b5a15ac4b2fab0063990d14a7a640c94153daff241d26356",
+      "bytes": 14857
     },
     {
       "path": "phases/01_UNIVERSAL_SYSTEM_XRAY.md",
-      "sha256": "8b27845044f1e80b82cd1cea7850ef0bfd71da55452e4fa765f2575061f743bb",
-      "bytes": 20283
+      "sha256": "1158efff2efdf2149328e67a5b537c0a3e51335f7ce22a5a1a3308f8b7e72b6c",
+      "bytes": 22066
     },
     {
       "path": "phases/02_DOMAIN_DEEP_AUDIT.md",
-      "sha256": "6220801c397b5c012525728f4db78ef96eaa96b89c846c9278776bb518c491c8",
-      "bytes": 15921
+      "sha256": "d8d17efebc52fa0fea25cbb3e173cddbbd4be95363341bb75707dcf58747fc7a",
+      "bytes": 16586
     },
     {
       "path": "phases/03_CROSS_SYSTEM_AUDIT.md",
@@ -799,8 +799,8 @@
     },
     {
       "path": "phases/04_ENGINEERING_BLUEPRINT.md",
-      "sha256": "238bcacc25ffdfdae4f48e7abfbe4151c7fff24d1b4e5837317e26c267dd685a",
-      "bytes": 7268
+      "sha256": "994de26b65082f8270210a790a5bdb2b4f2469959f393ebea17b7f0eee56bd71",
+      "bytes": 7760
     },
     {
       "path": "phases/05_CONTROLLED_IMPLEMENTATION.md",
@@ -844,8 +844,8 @@
     },
     {
       "path": "schemas/investigation-manifest.schema.json",
-      "sha256": "07e0adc5009bea815084c14b174c62930502f309b720311bfa06414e181ad617",
-      "bytes": 4035
+      "sha256": "dc80957f97136187a7a6dcd9aa784013963babf6b7c5621d685fa1b5a45b344b",
+      "bytes": 5002
     },
     {
       "path": "schemas/legacy-v3/investigation-manifest.schema.json",
@@ -1043,6 +1043,11 @@
       "bytes": 7552
     },
     {
+      "path": "tests/test_lighter_rules.py",
+      "sha256": "310fd704c0668ff5a77e9c36952163d682c678c3cb4fd314e2a205e379da8e08",
+      "bytes": 13234
+    },
+    {
       "path": "tests/test_other_agents.py",
       "sha256": "a3bae7fcceecb23d69e0985e4cf891636f1d3c038fe779aa723e5b090fa22201",
       "bytes": 10284
@@ -1154,13 +1159,13 @@
     },
     {
       "path": "tools/pipeline.py",
-      "sha256": "2bf8ca74f0bf61c297fe95551aa1c57dbc554cba439ea653724968e6ceb76dbf",
-      "bytes": 159658
+      "sha256": "364e67f223b330cf2d9821911e03166ad26824956eebd693c1253ea793b6817d",
+      "bytes": 165310
     },
     {
       "path": "tools/scan.py",
-      "sha256": "3238d923f89d6f868adc54545ccea277657f6b421ee3b5a3ed753e345c248d2d",
-      "bytes": 89142
+      "sha256": "fb06a7d6e2a373c1141d2cd25b9cd07f17819db073e78393bb0e3cff56685452",
+      "bytes": 90922
     },
     {
       "path": "tools/score_eval.py",
@@ -1194,10 +1199,10 @@
     },
     {
       "path": "tools/xray.py",
-      "sha256": "c93f08cca235fdebc76757a6c59677d8092029bcdcb40b0b5d7a41200753a2ad",
-      "bytes": 31386
+      "sha256": "853b881fbe3fbea9f28b7c0bce1d94014930d678a521a0111bfcb31c66dc8018",
+      "bytes": 31997
     }
   ],
-  "file_count": 238,
+  "file_count": 239,
   "notes": "SHA256 checks package bytes only; this is not signed provenance or project approval."
 }

@@ -16,7 +16,7 @@ Read the set listed in your launch file (`common/CORE_BRIEF.md` first); the cont
 
 ## SECOND PASS — Structured decision sessions with the owner
 
-Do not overwhelm the user with a single giant form: ask in rounds of 5–10 related questions, record the answers, and open the next round. **A round is a pace, not a ceiling: there is no limit on the number of questions or rounds.** Keep asking follow-ups until you could explain the product to a new engineer without guessing; a short interview is not a goal. Do not re-ask what the owner has already answered or accepted in this audit's record. A statement in a document or in the code is not an owner answer: put it to the owner as a draft to confirm ("I found X in <source>; is that still right?"). At the end of each interview round, present a short summary of what was understood, the explicit answers that have been recorded, and targeted approval questions for new or uncertain decisions. Do not produce a final decision before the answer arrives.
+Do not overwhelm the user with a single giant form: ask in rounds of 5–10 related questions, record the answers, and open the next round. **A round is a pace, not a ceiling: there is no limit on the number of questions or rounds.** What decides whether a question exists is `common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §D2, never a number: what a source answers goes on the confirm list, what follows from the owner's earlier answers is recorded as a derived statement, one decision is asked once, and a question whose answer would change nothing in this audit is an assumption. Keep asking follow-ups on money, access, personal data and anything that cannot be undone until you could explain those to a new engineer without guessing; neither a short interview nor a long one is a goal. A round that adds no new requirement or decision ends the interview. Do not re-ask what the owner has already answered or accepted in this audit's record. A statement in a document or in the code is not an owner answer: put it to the owner as a line on the confirm list ("I found X in <source>; is that still right?"). At the end of each interview round, present a short summary of what was understood, the explicit answers that have been recorded, and targeted approval questions for new or uncertain decisions. Do not produce a final decision before the answer arrives.
 
 ### Confirm the foundations with the owner (00A, always)
 
@@ -28,13 +28,13 @@ Whatever the documents and the code say, put these to the owner in 00A and recor
 4. What must never happen: the red lines for security, money and data.
 5. Cost: who pays, the acceptable monthly ceiling, and what should happen when a budget runs out.
 
-Where a document or the code already suggests an answer, ask it as a confirmation and name the source; where nothing does, ask it openly. A foundation the owner has confirmed in this audit's record is not asked again.
+Where a document or the code already suggests an answer, it is a line on the confirm list (`00-product-truth/confirm-list.json`, `common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §F2) with its source named; where nothing does, ask it openly. The owner answers the whole list in one reply. A foundation the owner has confirmed in this audit's record is not asked again.
 
 ### When the owner is not in your session
 
-If you were started by an orchestrating session and cannot talk to the owner, return **every** question to whoever started you, grouped by topic and each with your suggested answer and its basis, and continue when the answers arrive. Do not invent answers, and do not drop or merge questions to keep the reply short. While you wait: save the question list and what you read under `00-product-truth/`, write an interim handoff that says the interview is paused, record the stage `PARTIAL`, and do not run `guard` yet. Answers arrive as a verbatim file or message: treat them as the owner's statement and mark them as relayed.
+If you were started by an orchestrating session and cannot talk to the owner, return **every** question to whoever started you, grouped by topic and each with your suggested answer and its basis, with the confirm list as one numbered item before them, and continue when the answers arrive. Add the round's derived statements after the questions, marked as needing no reply. When you record the stage `COMPLETE`, end your reply with the derived statements you wrote since the owner's last reply: the owner reads them after your session, and a correction comes back through `owner-answers.md` (§D2). Do not invent answers, and do not drop or merge questions to keep the reply short. While you wait: save the question list and what you read under `00-product-truth/`, write an interim handoff that says the interview is paused, record the stage `PARTIAL`, and do not run `guard` yet. Answers arrive as a verbatim file or message: treat them as the owner's statement and mark them as relayed.
 
-Cover the following topics step by step according to the type of product:
+Cover the following topics step by step according to the type of product. The list says where to look, not what to ask: a topic becomes questions only for high-stake areas (`common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §B) and only where §D2 leaves one:
 
 - Product mission, real users, features in/out of scope, MVP and further goals.
 - Roles, actors, agents, organizations; who can initiate what and what they can never do.
@@ -69,9 +69,9 @@ Also produce **Technical Contracts & Invariants**, **Open Decisions Register**, 
 
 ## Two-pass work
 
-**0A — Before X-Ray:** Vision, roles, core boundaries and red lines; the initial version of `intent_baseline`. 0A is narrow in topics, not in questions: cover the foundations above fully, with as many follow-ups as they need. Then you may proceed to Stage 1.
+**0A — Before X-Ray:** Vision, roles, core boundaries and red lines; the initial version of `intent_baseline`. 0A is narrow in topics: cover the foundations above fully, the confirm list first and then the questions §D2 leaves, and stop when a round adds nothing new. Then you may proceed to Stage 1.
 
-**0B — After X-Ray:** Detailed, systematic question sessions according to the architectural areas and journeys the X-Ray revealed; update requirements and ADRs. Stage 2 investigations are tied to the approved TO-BE. If a new uncertainty emerges, return in a controlled manner to stage 0B.
+**0B — After X-Ray:** Detailed, systematic question sessions for the high-stake areas and journeys the X-Ray revealed; every other area gets its one line and its assumptions. Put what Stage 1 listed for the owner through §D2 first: what the code answers goes on the confirm list, what follows from 0A's answers becomes a derived statement, and how a hole should be fixed is left to the Stage 4 plan. Update requirements and ADRs. Stage 2 investigations are tied to the approved TO-BE. If a new uncertainty emerges, return in a controlled manner to stage 0B.
 
 ## Deliverables
 
@@ -79,14 +79,14 @@ Also produce **Technical Contracts & Invariants**, **Open Decisions Register**, 
 
 ## EXIT GATE
 
-0A can be completed if the product purpose and critical principles are summarized, accepted/open are separated, owner approvals are traceable, and the next stage is prevented from inventing intent on its own. **Do not behave as if comprehensive approval exists, as though every smallest detail of the product were known on day one.** In 0B, uncertain features/areas must surface and be put to the owner; what the owner leaves unanswered stays open, recorded as asked. Neither pass is complete while a question it raised has not been put to the owner.
+0A can be completed if the product purpose and critical principles are summarized, accepted/open are separated, owner approvals are traceable, and the next stage is prevented from inventing intent on its own. **Do not behave as if comprehensive approval exists, as though every smallest detail of the product were known on day one.** In 0B, uncertain features/areas must surface and be put to the owner; what the owner leaves unanswered stays open, recorded as asked. Neither pass is complete while a question it raised has not been put to the owner or a confirm-list line has no reply from them.
 
 
 ---
 
 ## Manual session and canonical handoff
 
-Only run selected `00A` or `00B`. At 00A inventory local project docs and historical owner decisions. At 00B use X-Ray feature inventory to ask adaptive, persistent, nonrepetitive questions covering feature × actor × state × branch × error/recovery × permission × UI/API contract; record conditional A→B→(C or D) as owner-intended TO-BE and acceptance scenarios, not merely a code observation. Preserve original answer reference; accepted statements require explicit owner authorization. A snapshot defaults PARTIAL, and `APPROVED` never silently approves OPEN individual requirements. Record checkpoints and do not start the next stage. Source repo remains read-only.
+Only run selected `00A` or `00B`. At 00A inventory local project docs and historical owner decisions. At 00B use X-Ray feature inventory to ask adaptive, persistent, nonrepetitive questions covering feature × actor × state × branch × error/recovery × permission × UI/API contract for the high-stake features; record conditional A→B→(C or D) as owner-intended TO-BE and acceptance scenarios, not merely a code observation. Preserve original answer reference; accepted statements require explicit owner authorization. A snapshot defaults PARTIAL, and `APPROVED` never silently approves OPEN individual requirements. Record checkpoints and do not start the next stage. Source repo remains read-only.
 
 
 ## Recording in this stage (what goes where)
@@ -95,9 +95,11 @@ Only run selected `00A` or `00B`. At 00A inventory local project docs and histor
 - **Intent baseline.** You do not set it. Write the proposed document set under `00-product-truth/`; the owner approves it (`approve --kind intent`) and freezes it (`freeze-intent`). Until then the ledger stays `UNCONFIRMED` / `DRAFT`.
 - **Document index.** `state/documents-index.json` has no command; edit it directly (it grants nothing) and keep it valid JSON.
 - **Open questions.** An `unknowns` record is a question the owner **has seen** and could not, did not or chose not to answer yet. Record on it, in `put_to_owner`, when it was put to them and what they said, and whenever you can a `proposed_answer`. A question you thought of but never put to the owner is not an open question: ask it, or return it to whoever started you. Before you close, read the open questions back to the owner once. `unknowns.blocks_phase` is the number of the first stage the question blocks: `0` product truth, `1` X-Ray, `2` deep audit, `3` cross-system audit, `4` blueprint, `5` implementation, `6` acceptance. In LITE, use `4` for anything that must be settled before planning changes.
+- **Confirm list.** `00-product-truth/confirm-list.json` holds what the documents and the code already say, one line each, for the owner to confirm in one reply (`common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §F2). It has no command; edit it directly and keep it valid JSON. Write the owner's reply on every line before you draw a requirement from it: `CONFIRMED`, `ADDED: <their words>`, `CORRECTED: <their words>` or `REJECTED: <their words>`.
+- **Derived statements and assumptions.** `00-product-truth/derived-statements.md` holds what follows from the owner's answers, each with its id (`DS-001`, …) and the answers it follows from; `00-product-truth/assumptions.md` holds what was not asked because the answer would not change this audit, each with the area it belongs to. Neither is an owner decision: a requirement drawn from one says so in its text and stays `PROPOSED`. Where `owner-answers.md` holds the owner's correction to a derived statement, correct the statement and what rests on it before you build on it.
 - **Cost and risk appetite.** Record budgets and red lines as requirements; name the concern in the text (`FINANCIAL_SAFETY_AND_RESOURCE_ABUSE`), since concern tags exist on findings only.
 - **Code you happen to read.** This stage does not judge code. Put anything that looks like a conflict with the owner's intent in the handoff under "Leads for later stages (unverified)" with `path:line`; record no findings here.
-- **Stage status.** `COMPLETE` when the documents and records above exist, every question this stage raised has been put to the owner, and only owner decisions remain open; `PARTIAL` when an interview round or document review is still outstanding or a question is still waiting to be put to the owner. `stage --status COMPLETE` is refused for 00A and 00B while an open question has no `put_to_owner`. Do not run `render-atlas` here.
+- **Stage status.** `COMPLETE` when the documents and records above exist, every question this stage raised has been put to the owner, every confirm-list line carries the owner's reply, and only owner decisions remain open; `PARTIAL` when an interview round or document review is still outstanding, a question is still waiting to be put to the owner or the confirm list is still waiting for their reply. `stage --status COMPLETE` is refused for 00A and 00B while an open question has no `put_to_owner` or a confirm-list line has no `owner_reply`, or one that is not in one of the four forms. Do not run `render-atlas` here.
 
 ## Cross-cutting concern: financial safety & resource abuse
 

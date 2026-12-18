@@ -28,6 +28,8 @@ Move between profiles at any time (`profile QUICK|LITE|FULL`); recorded work sta
 5. Prefer one focused session per scope over one long session; checkpoint before context grows large.
 6. Stop loops: if the same failure repeats without new evidence, record `BLOCKED` and move on (`common/09_TEST_AND_EVIDENCE_POLICY.md`).
 7. Helper agents are upper bounds, not targets (`max_helper_agents`); do not spawn helpers for work faster to do directly.
+8. Read the source once per investigation, not once per topic. `scan.md` states the measured size under `## Size`; when it says the source fits one session's reading, stage 01 plans one sweep for all audit areas and one deep investigation per high-stake group instead of one investigation per area (`phases/01_UNIVERSAL_SYSTEM_XRAY.md`, Audit areas).
+9. Ask the owner by what is at stake, not by how much could be asked: what a source answers is confirmed as one list, what follows from an earlier answer is recorded as derived, and only high-stake areas are specified in full (`common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §B, §D2, §F2).
 
 ## Two starting points
 

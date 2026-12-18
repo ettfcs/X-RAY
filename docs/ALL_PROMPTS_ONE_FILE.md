@@ -3,7 +3,7 @@
 Generated from canonical source files. This is NOT a substitute for schemas, tools, sidecar or local repository.
 
 
-<!-- SOURCE-BEGIN common/CORE_BRIEF.md sha256=6aabdbab7a17f8dc73be56b743c8465027e2d8114a95746fa190a5f5bf8ffd21 -->
+<!-- SOURCE-BEGIN common/CORE_BRIEF.md sha256=e200828642ba7f5c23f715718f9e3b9e9afae82bf5bb3f2bc1f7e64dfb346a8a -->
 
 # Core Brief — read this first in every session
 
@@ -34,7 +34,7 @@ Every meaningful claim carries: source path and symbol (or trace/test reference)
 
 ## 5. Owner authority (enforced)
 
-Only the owner records authority, with `tools/pipeline.py approve` in their own interactive terminal (optionally SSH-signed). That covers gate outcomes, WP approvals, ACCEPTED requirements/ADRs, risk acceptance and APPROVED intent. Agents prepare the exact command and the evidence; they never run it, never hand-edit `approved_by`, `gate`, `gate_approval`, `risk_acceptance` or authority-granting statuses, and never edit `state/approvals.jsonl`. With `approval_enforcement: ENFORCED`, `check` and `prepare` reject unbound authority. Do not ask the owner to approve again what they already accepted; reuse accepted decisions. That limits repeated approvals, not questions: the interview stages (00A, 00B) ask as many as they need.
+Only the owner records authority, with `tools/pipeline.py approve` in their own interactive terminal (optionally SSH-signed). That covers gate outcomes, WP approvals, ACCEPTED requirements/ADRs, risk acceptance and APPROVED intent. Agents prepare the exact command and the evidence; they never run it, never hand-edit `approved_by`, `gate`, `gate_approval`, `risk_acceptance` or authority-granting statuses, and never edit `state/approvals.jsonl`. With `approval_enforcement: ENFORCED`, `check` and `prepare` reject unbound authority. Do not ask the owner to approve again what they already accepted; reuse accepted decisions. That limits repeated approvals, not questions: the interview stages (00A, 00B) ask as many as they need. What a document or the code already answers goes to the owner as one confirm list, and what follows from an earlier answer is recorded, not asked again (`common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §D2, §F2).
 
 ## 6. Ledger and records
 
@@ -136,14 +136,14 @@ The coordinator is the sole writer of shared `project-ledger.json`, `state/proje
 <!-- SOURCE-END common/01_STAGE_HANDOFFS.md -->
 
 
-<!-- SOURCE-BEGIN common/02_INVESTIGATION_PARTITIONING.md sha256=40bde36492c2f382163e1c2f0ffe68d45059d95f23b647e7a5716cff554300d3 -->
+<!-- SOURCE-BEGIN common/02_INVESTIGATION_PARTITIONING.md sha256=0c6b1c02906708de05b996c149f9cb19dc31a558c864394c2c2e1324e4de08e3 -->
 
 # Phase 2 Research Partitioning
 
 Divide research by responsibility, connected workflows and evidence boundaries, NOT by number of files/modules. Use three orthogonal investigation types:
 
 - `DOMAIN`: a coherent owner/business domain including its internal mechanisms, data, API and correctness against accepted requirements.
-- `CROSS_CUTTING`: gateway, authentication/authorization, DB access, messaging, queue, logs, traces, observability, configuration, security, threat model, supply chain, privacy or shared platform boundaries that cut across many domains. When the X-Ray finds cost exposure, one CROSS_CUTTING INV carries `"concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE"` (`common/10_FINANCIAL_SAFETY_AND_RESOURCE_ABUSE.md`). Each audit area in `common/12_AUDIT_AREAS.md` gets one CROSS_CUTTING INV carrying its `concern`, scoped to the whole repository; an area that does not exist in the project gets a `NOT_APPLICABLE` coverage record with the reason instead.
+- `CROSS_CUTTING`: gateway, authentication/authorization, DB access, messaging, queue, logs, traces, observability, configuration, security, threat model, supply chain, privacy or shared platform boundaries that cut across many domains. When the X-Ray finds cost exposure, one CROSS_CUTTING INV carries `"concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE"` (`common/10_FINANCIAL_SAFETY_AND_RESOURCE_ABUSE.md`). Each audit area in `common/12_AUDIT_AREAS.md` gets one CROSS_CUTTING INV carrying its `concern`, scoped to the whole repository; an area that does not exist in the project gets a `NOT_APPLICABLE` coverage record with the reason instead. When the scanned source fits one session's reading (`scan.md`, `## Size`), the areas share one sweep INV that lists them in `concerns`, and each high-stake group (money, access and identity, data) gets one deep INV that owns its domains and flows (`phases/01_UNIVERSAL_SYSTEM_XRAY.md`, Audit areas): the same files are read once per investigation, not once per topic.
 - `END_TO_END`: one meaningful user/system flow crossing domain boundaries; normal, conditional, error/retry/recovery and authorization/data handoffs.
 
 Every INV in `01-system-xray/phase2/investigation-manifest.json` has `id`, `type`, `title`, `scope`, `primary_owner`, `status`, `node_ids`, `flow_ids`, `related_requirement_ids`, `path_globs`, `depends_on`, `wave`, `questions`, `deliverable_dir`. Mapping to ledger fields is in `common/08_DATA_DICTIONARY.md`. Assign each important component a primary owner; separate cross-boundary review is allowed but not duplicate uncoordinated edits. Check unowned critical nodes, uncovered edges, unreviewed entrypoints, orphan acceptance requirements and conflicting domain ownership. Required proof is evidence-linked, not dossier count.
@@ -209,7 +209,7 @@ The local source `fingerprint` and `capture_id` (a context record including comm
 <!-- SOURCE-END common/03_SESSION_AND_HANDOFF_PROTOCOL.md -->
 
 
-<!-- SOURCE-BEGIN common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md sha256=75426adf1bf04557ee801dc607dc8accd0623c7e8cb0b1bb1bac246135deba36 -->
+<!-- SOURCE-BEGIN common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md sha256=d49eb9a7a4634ad29bc33a28971a10945e6bc9313ea92215bba2375bb83c1ebc -->
 
 # Common Contract — Product Truth Interview & Documentation Engine
 
@@ -227,7 +227,7 @@ If the documentation and the code differ, produce three separate statements: `DO
 
 ## B. Feature coverage matrix (the main engine of the interview)
 
-For **every significant DOMAIN / FEATURE / FLOW / CROSS_CUTTING** area produced by Phase 1, scan the decision dimensions below and label each as `ANSWERED_ACCEPTED`, `ANSWERED_PENDING_APPROVAL`, `QUESTION_OPEN`, `N/A`, `UNKNOWN_DOC`:
+Depth follows what is at stake, not how long the list of areas is. An area is **high-stake** when it spends money, grants or checks access or identity, handles personal data, or does something that cannot be undone, **and** it exists in the code or must be built to close a hole this audit acts on. For **every high-stake DOMAIN / FEATURE / FLOW / CROSS_CUTTING** area produced by Phase 1, scan the decision dimensions below and label each as `ANSWERED_ACCEPTED`, `ANSWERED_PENDING_APPROVAL`, `QUESTION_OPEN`, `DERIVED`, `ASSUMED`, `N/A`, `UNKNOWN_DOC`. Every other area gets one line: exists, missing or for later, plus anything the owner said about it. Its dimensions are not interviewed one by one; where a later stage will need a value, write the assumption down in `00-product-truth/assumptions.md` and label the cell `ASSUMED`. A later stage that leans on an assumption names it, and stage 04 shows the owner every assumption its plan rests on as one list.
 
 1. Actors, user/agent types, ownership, roles, permissions and authority boundaries.
 2. Entry triggers, preconditions, parameters and default behavior.
@@ -245,7 +245,7 @@ For **every significant DOMAIN / FEATURE / FLOW / CROSS_CUTTING** area produced 
 14. Acceptance criteria: Given/When/Then; normal, negative and recovery scenarios.
 15. Open design preferences, rejected options, product owner priority.
 
-**A feature counts as "fully specified"** only when the relevant dimensions are closed with an accepted answer or a justified N/A; no claim is made that all possible scenarios in the world are known.
+**A feature counts as "fully specified"** only when the relevant dimensions are closed with an accepted answer or a justified N/A; no claim is made that all possible scenarios in the world are known. Full specification is the bar for high-stake areas only; any other area is complete for this audit when its one line and its assumptions are written.
 
 ## C. Conditional calls / holistic behavior — critical
 
@@ -259,11 +259,26 @@ Each branch has a `condition`, default behavior, idempotency/cancellation, permi
 
 Not a single giant list or a superficial summary; a **multi-round interview that deepens through conversation**. After every answer, update the related `requirements/`, `behavior-specs/`, `contracts/`, `adrs/`, `question-ledger` and `coverage` records.
 
-The default is 5–10 important, interconnected questions per round; if the user prefers fewer or more per round, comply. This is a pace, not a ceiling: **there is no limit on the number of questions or rounds**, and a low count is never a goal. If 100 or 1000 questions are needed, spread them across several sessions. Before generating questions, check what the owner has already answered or accepted in this audit's record and do not repeat those. What a document or the code says is not such an answer: it becomes a draft to confirm (§F2).
+The default is 5–10 important, interconnected questions per round; if the user prefers fewer or more per round, comply. This is a pace, not a ceiling: **there is no limit on the number of questions or rounds**, and neither a low count nor a high one is a goal. What decides whether a question exists is the tests in §D2, never a number. Before generating questions, check what the owner has already answered or accepted in this audit's record and do not repeat those. What a document or the code says is not such an answer: it becomes a line to confirm (§F2).
 
 Questions: introduce the context/feature/main decision in 1–3 sentences; summarize briefly and with references what the old document says; explain the contradiction or gap; give 2–4 options and state their technical consequences; present **your own recommendation only as a recommendation**; then ask for a clear answer. If the user has accepted a specific behavior in a clear and single-meaning way, **record the full text of the answer and its reference**; do not ask for re-approval of the same decision. In case of a new interpretation, contradiction, changed scope or significant difference in consequences, clarify the relevant REQ/ADR text with a targeted question. Declaring a snapshot `APPROVED` depends on the scope of the approved records and explicit `owner_approval_ref` evidence; do not assign approval to interpretations derived only from source code. Do not grant automatic approval to decisions that are close but were never asked.
 
 At the end of each round write: `answered`, `accepted`, `unresolved`, `next interview area`, `linked features`, `coverage`. Save a checkpoint before a long session. When open critical decisions exist, subsequent safe read-only analysis may continue, but the gate for the target architecture/implementation is closed.
+
+## D2. Which questions exist
+
+A question costs the owner time and the audit a round. Before writing one, run these tests in order; the first that applies decides.
+
+1. **A source answers it.** A document or the code states it: it is a line on the confirm list (§F2), not a question.
+2. **It follows from what the owner said.** If the answer follows from one or more answers or confirmed lines in this audit's record, do not ask. Record a derived statement with an id of its own, `DS-001. DERIVED from <refs>: <statement>`, in `00-product-truth/derived-statements.md`, and show the round's derived statements to the owner in the read-back ("these follow from what you said; say if one is wrong"). They need no reply; a correction is an owner statement like any other. The owner reads every derived statement, also the ones you write after their last reply: end your reply with those, the ones with a consequence the owner should see first. The stage may close before the owner has read them. A correction that arrives after the stage has closed is recorded with `answer <DS-ID> "<the owner's words>"` and reaches the next session through `00-product-truth/owner-answers.md`; no further session of the interview is started for it. The next session that may write the product-truth documents corrects the statement and what rests on it, and until then the owner's words hold over the record.
+3. **The decision was already asked.** One decision is one question. Search the question ledger and this round's pending questions for the same decision before adding it. A decision that applies to several features (who may do what, what happens when a budget runs out, how long data is kept) is asked once, naming the features it covers, never once per feature.
+4. **The answer changes nothing in this audit.** Write one line before the question: what this audit does differently if the answer is A rather than B (a different finding, severity, requirement, plan step or acceptance check). If you cannot write that line, do not ask: label the cell `ASSUMED` and write the assumption down.
+
+How a hole should be fixed is not an interview question either. A design choice for a fix is proposed in the stage-04 plan, with the alternative named, and the owner accepts or changes it there.
+
+What passes these tests is asked, and what is asked is never dropped, merged or left behind a finished stage (§G).
+
+**When the interview ends.** After each round count what it added: new requirements, new decisions, changed red lines. A round that adds none ends the interview for this pass: write the remaining open cells as assumptions, say so in the handoff, and close. Do not open a further round to refine what is already decided.
 
 ## E. Separate the document types
 
@@ -284,13 +299,15 @@ If a change is needed, do not delete the old decision or break the revision trai
 
 ## F2. Draft first, then confirm
 
-Before asking, read what already answers the question: the indexed documents, earlier accepted decisions and — for how things work today — the code. For each topic present a **proposed answer with its source** (`DOCUMENTED: <doc ref>`, `IMPLEMENTATION_DERIVED: <path>` or `ASSUMED`) and ask the owner to confirm, correct or reject it, several per round. A draft changes how a question is asked, never whether it is asked: every topic still goes to the owner, as a draft to confirm where something supports one and as an open question where nothing does or where sources contradict each other. A draft derived from code describes current behaviour, never intent: phrase it as "the code does X — is that what you want?" and record nothing as `ACCEPTED` until the owner says so. An unanswered draft stays `PROPOSED`.
+Before asking, read what already answers the question: the indexed documents, earlier accepted decisions and — for how things work today — the code. A draft changes how a question is asked, never whether it is asked: every topic a source answers still goes to the owner, as a line to confirm; a topic nothing answers, or where sources contradict each other, goes as an open question when it passes §D2.
 
-**Foundations are always confirmed.** In 00A these go to the owner even when a document states them clearly: what the product is for and for whom; each kind of user or actor and what each may and may not do; what is in and out of scope; what must never happen (security, money, data); who pays, the acceptable monthly ceiling and what happens when a budget runs out.
+**The confirm list.** Lines to confirm are not sent as separate questions. They go on one list, `00-product-truth/confirm-list.json`: `{"lines": [...]}`, one object per line with `id` (`CL-001`, `CL-002`, …), `statement` (one sentence the owner can say yes or no to), `basis` (`DOCUMENTED: <doc ref>` or `IMPLEMENTATION_DERIVED: <path:line>`), `touches` (`MONEY`, `ACCESS`, `DATA` or `OTHER`) and `owner_reply` (empty until the owner has replied). The owner gets the whole list as a single item, lines that touch money, access or data first, and answers it in one reply: "all correct", or the lines they add to, correct or reject, in their own words. Write that reply on each line in one of four forms: `CONFIRMED` (a plain yes), `ADDED: <their words>` (the line holds and the owner said more than yes), `CORRECTED: <their words>` or `REJECTED: <their words>`. Whenever the owner said more than yes, their words go on the line: never shorten such a reply to `CONFIRMED`. An added or corrected line is the owner's statement, in their words; a rejected one becomes an open question. A line derived from code describes current behaviour, never intent: phrase it as "the code does X — is that what you want?". Record nothing as `ACCEPTED`, and draw no requirement from a line, until the owner has replied to it; an unanswered line stays `PROPOSED`. `stage --status COMPLETE` is refused for 00A and 00B while a line has no `owner_reply`, or one that is not in one of the four forms.
+
+**Foundations are always confirmed.** In 00A these go to the owner even when a document states them clearly: what the product is for and for whom; each kind of user or actor and what each may and may not do; what is in and out of scope; what must never happen (security, money, data); who pays, the acceptable monthly ceiling and what happens when a budget runs out. Where a source states one, it is a line on the confirm list; where nothing does, it is an open question.
 
 ## G. Mandatory quality check at the end of the interview
 
-Per system/domain, a `Feature × Actor × Scenario × Environment` visibility, open questions, unresolved document contradictions, critical invariants and an acceptance coverage report. Do not invent an unknown area and mark it `COMPLETE`. Every question recorded as open has been put to the owner: its `put_to_owner` says when and what they said. A question that was never asked is unfinished interview work, not an open decision, and the stage stays `PARTIAL` until it is asked. All of this must persist in the sidecar so that another agent can review it.
+Per system/domain, a `Feature × Actor × Scenario × Environment` visibility, open questions, unresolved document contradictions, critical invariants and an acceptance coverage report. Do not invent an unknown area and mark it `COMPLETE`. Every question recorded as open has been put to the owner: its `put_to_owner` says when and what they said. A question that was never asked is unfinished interview work, not an open decision, and the stage stays `PARTIAL` until it is asked. The same holds for a confirm-list line without the owner's reply. All of this must persist in the sidecar so that another agent can review it.
 
 
 **Snapshot scope rule:** `freeze-intent` stores a digest of the files and the owner approval reference; the default is `PARTIAL`. `APPROVED` is chosen only for an intent set whose scope has actually been approved; individual open REQ/ADR records within the same snapshot remain `OPEN`, and PASS cannot be given for the flows they affect.
@@ -597,7 +614,7 @@ Edge rate limiting and bot protection; application rate limits; per-user/tenant/
 <!-- SOURCE-END common/10_FINANCIAL_SAFETY_AND_RESOURCE_ABUSE.md -->
 
 
-<!-- SOURCE-BEGIN common/11_PROFILES_AND_CONTEXT_BUDGET.md sha256=765f94756c5c95ed39a4d22f3ba14051ecb6da5099f269e0eb1732ed194d5ebd -->
+<!-- SOURCE-BEGIN common/11_PROFILES_AND_CONTEXT_BUDGET.md sha256=bc9952c06fa49aaf697a2a57a4a1c6390e012834eb433ace88f0b748da826541 -->
 
 # Profiles and Context Budget
 
@@ -629,6 +646,8 @@ Move between profiles at any time (`profile QUICK|LITE|FULL`); recorded work sta
 5. Prefer one focused session per scope over one long session; checkpoint before context grows large.
 6. Stop loops: if the same failure repeats without new evidence, record `BLOCKED` and move on (`common/09_TEST_AND_EVIDENCE_POLICY.md`).
 7. Helper agents are upper bounds, not targets (`max_helper_agents`); do not spawn helpers for work faster to do directly.
+8. Read the source once per investigation, not once per topic. `scan.md` states the measured size under `## Size`; when it says the source fits one session's reading, stage 01 plans one sweep for all audit areas and one deep investigation per high-stake group instead of one investigation per area (`phases/01_UNIVERSAL_SYSTEM_XRAY.md`, Audit areas).
+9. Ask the owner by what is at stake, not by how much could be asked: what a source answers is confirmed as one list, what follows from an earlier answer is recorded as derived, and only high-stake areas are specified in full (`common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §B, §D2, §F2).
 
 ## Two starting points
 
@@ -660,7 +679,7 @@ X-RAY is harness-neutral. `prepare` writes permission settings for harnesses wit
 <!-- SOURCE-END common/11_PROFILES_AND_CONTEXT_BUDGET.md -->
 
 
-<!-- SOURCE-BEGIN common/12_AUDIT_AREAS.md sha256=cc0fafc2bc1b8720bc5ec60d9435b37adc87ed2f7cfc0ef9444201e1799fab4c -->
+<!-- SOURCE-BEGIN common/12_AUDIT_AREAS.md sha256=f08d83b03a80abdc688a083c6fa79e0326597ef71ab90300b0712a4358d46cfb -->
 
 # Audit areas — what every X-Ray sweeps
 
@@ -765,7 +784,7 @@ One coverage record per area, also when nothing was found:
 ## 4 — Where the sweep happens
 
 - **QUICK and LITE:** in stage 01, after the map and the financial inventory (`phases/QUICK_XRAY.md` §4b). All areas, one session.
-- **FULL:** stage 01 plans one `CROSS_CUTTING` investigation per area in the investigation manifest (`concern` = the area), or records why an area is not applicable; stage 02 runs them; stage 03 writes the area coverage records after cross-system comparison.
+- **FULL:** stage 01 plans one `CROSS_CUTTING` investigation per area in the investigation manifest (`concern` = the area), or records why an area is not applicable; stage 02 runs them; stage 03 writes the area coverage records after cross-system comparison. When the scan says the source fits one session's reading, stage 01 plans one sweep investigation for all areas (`concerns` lists them) plus one deep investigation per high-stake group; every area still gets its own coverage record.
 - `check` warns, and `xray report` shows `NOT ASSESSED`, for every area that has no coverage record once the audit stages are complete. Neither blocks: an owner may decide an area does not matter. An owner who wants an area enforced before release adds it to `required_concerns` in the policy.
 
 ## 5 — Areas this project adds
@@ -795,7 +814,7 @@ Where it happens: QUICK and LITE derive and examine these areas in stage 01, aft
 <!-- SOURCE-END common/12_AUDIT_AREAS.md -->
 
 
-<!-- SOURCE-BEGIN orchestrator/MASTER_ORCHESTRATOR.md sha256=72a0caef7f510dc6d5c2271cbaeb82692f5cbb268544d4949c4a7f5183931bac -->
+<!-- SOURCE-BEGIN orchestrator/MASTER_ORCHESTRATOR.md sha256=3959ac175d070191e6dda1752472a2055a7940bd68db6f07bab2311fe313940e -->
 
 # MASTER ORCHESTRATOR — Manual, Local-First, Evidence-Driven Engineering Program
 
@@ -830,7 +849,7 @@ Use `tools/pipeline.py check --workspace <sidecar>` or state precisely why unava
 
 - **00A:** inspect actual existing docs and valid accepted decisions; interview owner on product vision, actors, critical principles and constraints; create initial Product Truth, gaps and explicit owner-referenced acceptance. Do not demand every detail before 01.
 - **01:** read-only comprehensive AS-IS discovery, all relevant architecture families, L0–L6 navigable atlas, source references, coverage and conditional flows. Produce feature interview inventory and three-lens Phase2 Investigation Manifest; do not fix code or pre-judge defects.
-- **00B:** systematic iterative interviews anchored in X-Ray features and owner documentation. Resolve feature×actor×state×branch×failure/recovery×permission×UI/API/integration acceptance, with many short rounds as needed. Reuse still-valid accepted answers without repetitive approval. Freeze only what the owner accepted; unresolved critical intentions block affected implementations.
+- **00B:** systematic iterative interviews anchored in X-Ray features and owner documentation. Resolve feature×actor×state×branch×failure/recovery×permission×UI/API/integration acceptance for the high-stake features (money, access or identity, personal data, anything that cannot be undone), in as many short rounds as they need; every other feature gets one line and its recorded assumptions (`common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §B, §D2). Reuse still-valid accepted answers without repetitive approval. Freeze only what the owner accepted; unresolved critical intentions block affected implementations.
 - **02:** source- and intent-grounded DOMAIN, CROSS_CUTTING and END_TO_END deep dives, one scoped INV at a time or an explicitly selected coordinator. Risk-adaptive technical coverage, cross-boundary contracts, targeted permitted testing, evidence-grade findings. No code modifications.
 - **03:** cross-system reconciliation of dossiers, code/intent version differences, duplicates versus legitimate boundaries, root causes, critical flow defects, unknowns, risk and product-fit.
 - **04:** owner-reviewed options and accepted TO-BE architecture; dependency DAG of work packages, order, acceptance tests, migration/rollback, risk and implementation approval. No code modifications.
@@ -889,7 +908,7 @@ The program delivers owner-approved Product Truth, source-grounded AS-IS, deep s
 <!-- SOURCE-END orchestrator/MASTER_ORCHESTRATOR.md -->
 
 
-<!-- SOURCE-BEGIN phases/00_PRODUCT_TRUTH.md sha256=af60a0b03d85ef485e792f625f8ac0205871065327f66146f5b4406363ff763b -->
+<!-- SOURCE-BEGIN phases/00_PRODUCT_TRUTH.md sha256=5d543a710472dde1b5a15ac4b2fab0063990d14a7a640c94153daff241d26356 -->
 
 # PHASE 0 — PRODUCT TRUTH & ARCHITECTURE DECISION BASELINE
 
@@ -909,7 +928,7 @@ Read the set listed in your launch file (`common/CORE_BRIEF.md` first); the cont
 
 ## SECOND PASS — Structured decision sessions with the owner
 
-Do not overwhelm the user with a single giant form: ask in rounds of 5–10 related questions, record the answers, and open the next round. **A round is a pace, not a ceiling: there is no limit on the number of questions or rounds.** Keep asking follow-ups until you could explain the product to a new engineer without guessing; a short interview is not a goal. Do not re-ask what the owner has already answered or accepted in this audit's record. A statement in a document or in the code is not an owner answer: put it to the owner as a draft to confirm ("I found X in <source>; is that still right?"). At the end of each interview round, present a short summary of what was understood, the explicit answers that have been recorded, and targeted approval questions for new or uncertain decisions. Do not produce a final decision before the answer arrives.
+Do not overwhelm the user with a single giant form: ask in rounds of 5–10 related questions, record the answers, and open the next round. **A round is a pace, not a ceiling: there is no limit on the number of questions or rounds.** What decides whether a question exists is `common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §D2, never a number: what a source answers goes on the confirm list, what follows from the owner's earlier answers is recorded as a derived statement, one decision is asked once, and a question whose answer would change nothing in this audit is an assumption. Keep asking follow-ups on money, access, personal data and anything that cannot be undone until you could explain those to a new engineer without guessing; neither a short interview nor a long one is a goal. A round that adds no new requirement or decision ends the interview. Do not re-ask what the owner has already answered or accepted in this audit's record. A statement in a document or in the code is not an owner answer: put it to the owner as a line on the confirm list ("I found X in <source>; is that still right?"). At the end of each interview round, present a short summary of what was understood, the explicit answers that have been recorded, and targeted approval questions for new or uncertain decisions. Do not produce a final decision before the answer arrives.
 
 ### Confirm the foundations with the owner (00A, always)
 
@@ -921,13 +940,13 @@ Whatever the documents and the code say, put these to the owner in 00A and recor
 4. What must never happen: the red lines for security, money and data.
 5. Cost: who pays, the acceptable monthly ceiling, and what should happen when a budget runs out.
 
-Where a document or the code already suggests an answer, ask it as a confirmation and name the source; where nothing does, ask it openly. A foundation the owner has confirmed in this audit's record is not asked again.
+Where a document or the code already suggests an answer, it is a line on the confirm list (`00-product-truth/confirm-list.json`, `common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §F2) with its source named; where nothing does, ask it openly. The owner answers the whole list in one reply. A foundation the owner has confirmed in this audit's record is not asked again.
 
 ### When the owner is not in your session
 
-If you were started by an orchestrating session and cannot talk to the owner, return **every** question to whoever started you, grouped by topic and each with your suggested answer and its basis, and continue when the answers arrive. Do not invent answers, and do not drop or merge questions to keep the reply short. While you wait: save the question list and what you read under `00-product-truth/`, write an interim handoff that says the interview is paused, record the stage `PARTIAL`, and do not run `guard` yet. Answers arrive as a verbatim file or message: treat them as the owner's statement and mark them as relayed.
+If you were started by an orchestrating session and cannot talk to the owner, return **every** question to whoever started you, grouped by topic and each with your suggested answer and its basis, with the confirm list as one numbered item before them, and continue when the answers arrive. Add the round's derived statements after the questions, marked as needing no reply. When you record the stage `COMPLETE`, end your reply with the derived statements you wrote since the owner's last reply: the owner reads them after your session, and a correction comes back through `owner-answers.md` (§D2). Do not invent answers, and do not drop or merge questions to keep the reply short. While you wait: save the question list and what you read under `00-product-truth/`, write an interim handoff that says the interview is paused, record the stage `PARTIAL`, and do not run `guard` yet. Answers arrive as a verbatim file or message: treat them as the owner's statement and mark them as relayed.
 
-Cover the following topics step by step according to the type of product:
+Cover the following topics step by step according to the type of product. The list says where to look, not what to ask: a topic becomes questions only for high-stake areas (`common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §B) and only where §D2 leaves one:
 
 - Product mission, real users, features in/out of scope, MVP and further goals.
 - Roles, actors, agents, organizations; who can initiate what and what they can never do.
@@ -962,9 +981,9 @@ Also produce **Technical Contracts & Invariants**, **Open Decisions Register**, 
 
 ## Two-pass work
 
-**0A — Before X-Ray:** Vision, roles, core boundaries and red lines; the initial version of `intent_baseline`. 0A is narrow in topics, not in questions: cover the foundations above fully, with as many follow-ups as they need. Then you may proceed to Stage 1.
+**0A — Before X-Ray:** Vision, roles, core boundaries and red lines; the initial version of `intent_baseline`. 0A is narrow in topics: cover the foundations above fully, the confirm list first and then the questions §D2 leaves, and stop when a round adds nothing new. Then you may proceed to Stage 1.
 
-**0B — After X-Ray:** Detailed, systematic question sessions according to the architectural areas and journeys the X-Ray revealed; update requirements and ADRs. Stage 2 investigations are tied to the approved TO-BE. If a new uncertainty emerges, return in a controlled manner to stage 0B.
+**0B — After X-Ray:** Detailed, systematic question sessions for the high-stake areas and journeys the X-Ray revealed; every other area gets its one line and its assumptions. Put what Stage 1 listed for the owner through §D2 first: what the code answers goes on the confirm list, what follows from 0A's answers becomes a derived statement, and how a hole should be fixed is left to the Stage 4 plan. Update requirements and ADRs. Stage 2 investigations are tied to the approved TO-BE. If a new uncertainty emerges, return in a controlled manner to stage 0B.
 
 ## Deliverables
 
@@ -972,14 +991,14 @@ Also produce **Technical Contracts & Invariants**, **Open Decisions Register**, 
 
 ## EXIT GATE
 
-0A can be completed if the product purpose and critical principles are summarized, accepted/open are separated, owner approvals are traceable, and the next stage is prevented from inventing intent on its own. **Do not behave as if comprehensive approval exists, as though every smallest detail of the product were known on day one.** In 0B, uncertain features/areas must surface and be put to the owner; what the owner leaves unanswered stays open, recorded as asked. Neither pass is complete while a question it raised has not been put to the owner.
+0A can be completed if the product purpose and critical principles are summarized, accepted/open are separated, owner approvals are traceable, and the next stage is prevented from inventing intent on its own. **Do not behave as if comprehensive approval exists, as though every smallest detail of the product were known on day one.** In 0B, uncertain features/areas must surface and be put to the owner; what the owner leaves unanswered stays open, recorded as asked. Neither pass is complete while a question it raised has not been put to the owner or a confirm-list line has no reply from them.
 
 
 ---
 
 ## Manual session and canonical handoff
 
-Only run selected `00A` or `00B`. At 00A inventory local project docs and historical owner decisions. At 00B use X-Ray feature inventory to ask adaptive, persistent, nonrepetitive questions covering feature × actor × state × branch × error/recovery × permission × UI/API contract; record conditional A→B→(C or D) as owner-intended TO-BE and acceptance scenarios, not merely a code observation. Preserve original answer reference; accepted statements require explicit owner authorization. A snapshot defaults PARTIAL, and `APPROVED` never silently approves OPEN individual requirements. Record checkpoints and do not start the next stage. Source repo remains read-only.
+Only run selected `00A` or `00B`. At 00A inventory local project docs and historical owner decisions. At 00B use X-Ray feature inventory to ask adaptive, persistent, nonrepetitive questions covering feature × actor × state × branch × error/recovery × permission × UI/API contract for the high-stake features; record conditional A→B→(C or D) as owner-intended TO-BE and acceptance scenarios, not merely a code observation. Preserve original answer reference; accepted statements require explicit owner authorization. A snapshot defaults PARTIAL, and `APPROVED` never silently approves OPEN individual requirements. Record checkpoints and do not start the next stage. Source repo remains read-only.
 
 
 ## Recording in this stage (what goes where)
@@ -988,9 +1007,11 @@ Only run selected `00A` or `00B`. At 00A inventory local project docs and histor
 - **Intent baseline.** You do not set it. Write the proposed document set under `00-product-truth/`; the owner approves it (`approve --kind intent`) and freezes it (`freeze-intent`). Until then the ledger stays `UNCONFIRMED` / `DRAFT`.
 - **Document index.** `state/documents-index.json` has no command; edit it directly (it grants nothing) and keep it valid JSON.
 - **Open questions.** An `unknowns` record is a question the owner **has seen** and could not, did not or chose not to answer yet. Record on it, in `put_to_owner`, when it was put to them and what they said, and whenever you can a `proposed_answer`. A question you thought of but never put to the owner is not an open question: ask it, or return it to whoever started you. Before you close, read the open questions back to the owner once. `unknowns.blocks_phase` is the number of the first stage the question blocks: `0` product truth, `1` X-Ray, `2` deep audit, `3` cross-system audit, `4` blueprint, `5` implementation, `6` acceptance. In LITE, use `4` for anything that must be settled before planning changes.
+- **Confirm list.** `00-product-truth/confirm-list.json` holds what the documents and the code already say, one line each, for the owner to confirm in one reply (`common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §F2). It has no command; edit it directly and keep it valid JSON. Write the owner's reply on every line before you draw a requirement from it: `CONFIRMED`, `ADDED: <their words>`, `CORRECTED: <their words>` or `REJECTED: <their words>`.
+- **Derived statements and assumptions.** `00-product-truth/derived-statements.md` holds what follows from the owner's answers, each with its id (`DS-001`, …) and the answers it follows from; `00-product-truth/assumptions.md` holds what was not asked because the answer would not change this audit, each with the area it belongs to. Neither is an owner decision: a requirement drawn from one says so in its text and stays `PROPOSED`. Where `owner-answers.md` holds the owner's correction to a derived statement, correct the statement and what rests on it before you build on it.
 - **Cost and risk appetite.** Record budgets and red lines as requirements; name the concern in the text (`FINANCIAL_SAFETY_AND_RESOURCE_ABUSE`), since concern tags exist on findings only.
 - **Code you happen to read.** This stage does not judge code. Put anything that looks like a conflict with the owner's intent in the handoff under "Leads for later stages (unverified)" with `path:line`; record no findings here.
-- **Stage status.** `COMPLETE` when the documents and records above exist, every question this stage raised has been put to the owner, and only owner decisions remain open; `PARTIAL` when an interview round or document review is still outstanding or a question is still waiting to be put to the owner. `stage --status COMPLETE` is refused for 00A and 00B while an open question has no `put_to_owner`. Do not run `render-atlas` here.
+- **Stage status.** `COMPLETE` when the documents and records above exist, every question this stage raised has been put to the owner, every confirm-list line carries the owner's reply, and only owner decisions remain open; `PARTIAL` when an interview round or document review is still outstanding, a question is still waiting to be put to the owner or the confirm list is still waiting for their reply. `stage --status COMPLETE` is refused for 00A and 00B while an open question has no `put_to_owner` or a confirm-list line has no `owner_reply`, or one that is not in one of the four forms. Do not run `render-atlas` here.
 
 ## Cross-cutting concern: financial safety & resource abuse
 
@@ -1000,7 +1021,7 @@ Canonical: `common/10_FINANCIAL_SAFETY_AND_RESOURCE_ABUSE.md` (§4 stage duties)
 <!-- SOURCE-END phases/00_PRODUCT_TRUTH.md -->
 
 
-<!-- SOURCE-BEGIN phases/01_UNIVERSAL_SYSTEM_XRAY.md sha256=8b27845044f1e80b82cd1cea7850ef0bfd71da55452e4fa765f2575061f743bb -->
+<!-- SOURCE-BEGIN phases/01_UNIVERSAL_SYSTEM_XRAY.md sha256=1158efff2efdf2149328e67a5b537c0a3e51335f7ce22a5a1a3308f8b7e72b6c -->
 
 # PHASE 1 — UNIVERSAL SYSTEM X-RAY
 ## Complete Architecture Discovery, Structural Mapping, System Understanding & Navigable Atlas
@@ -1113,7 +1134,7 @@ A new and experienced engineer must be able to answer: which products exist; whe
 
 ## 25 — PHASE 2 HANDOFF: adaptive investigation manifest
 
-**This section does not execute Stage 2; all of it is Stage 1's planning output.** Per `common/02_INVESTIGATION_PARTITIONING.md` and the current manifest schema, produce DOMAIN, CROSS_CUTTING and END_TO_END units. Each INV record: `id`, `type`, `title`, `scope` (primary-owned nodes, flow IDs, paths/globs), `primary_owner`, the related accepted REQ/ADR, the deep technical questions to be asked, neighboring INV/boundary contracts, which safe tests are needed, depends_on, wave, priority, scope/success criteria and deliverable_dir. The machine manifest and the ledger fields must conform to the `common/08_DATA_DICTIONARY.md` mapping; do not create fake INVs. For an investigation, base it on **responsibility, complexity, risk and independent boundaries** instead of file count. Prepare a scope prompt specific to each task and the shared `DOMAIN_DOSSIER` template and index them under `phase2/prompts/`. For 00B create `feature-interview-inventory.md`: mark as a **question** every critical feature/conditional branch seen in the source but not defined by the product owner.
+**This section does not execute Stage 2; all of it is Stage 1's planning output.** Per `common/02_INVESTIGATION_PARTITIONING.md` and the current manifest schema, produce DOMAIN, CROSS_CUTTING and END_TO_END units. Each INV record: `id`, `type`, `title`, `scope` (primary-owned nodes, flow IDs, paths/globs), `primary_owner`, the related accepted REQ/ADR, the deep technical questions to be asked, neighboring INV/boundary contracts, which safe tests are needed, depends_on, wave, priority, scope/success criteria and deliverable_dir. The machine manifest and the ledger fields must conform to the `common/08_DATA_DICTIONARY.md` mapping; do not create fake INVs. For an investigation, base it on **responsibility, complexity, risk and independent boundaries** instead of file count. Prepare a scope prompt specific to each task and the shared `DOMAIN_DOSSIER` template and index them under `phase2/prompts/`. For 00B create `feature-interview-inventory.md`: list every feature and conditional branch seen in the source, mark which are high-stake (money, access or identity, personal data, cannot be undone), and say for each what the code does today with `path:line`. What the code answers is material for 00B's confirm list, not a question. Mark as a **question** only a high-stake feature or branch whose intended behaviour neither the owner's record nor the code settles, and write one line with it on what the audit does differently depending on the answer. How a gap should be fixed is a Stage 4 matter, not a question.
 
 ## Final reporting and manual handoff
 
@@ -1127,13 +1148,15 @@ Canonical: `common/10_FINANCIAL_SAFETY_AND_RESOURCE_ABUSE.md` (§4 stage duties)
 
 Canonical: `common/12_AUDIT_AREAS.md` (§4 where the sweep happens). In this stage: plan it, do not run it. Add one `CROSS_CUTTING` investigation per audit area to the Phase2 manifest with `"concern": "<AREA>"` (fixed cost, security, entry points, performance, code quality and tests, dead code, ghost references, documentation, agent instruction files, reference files, build/deploy/operations), scoped to the whole repository rather than a domain. An area that does not exist in this project gets its `CONCERN:<AREA>` coverage record now, `NOT_APPLICABLE` with the reason, instead of an investigation. What you notice in these areas while mapping is a structural observation: write it into the investigation's `questions` or the overview so Stage 2 starts from it. The areas are defined for any stack; where `scan.md` reports a blind spot, the inventory for that part comes from reading, and the manifest says so.
 
-**Areas this project adds.** The classification in §2 is not only a label: use it. Derive the areas a specialist in this kind of project would add, as `common/12_AUDIT_AREAS.md` §5 defines (the five questions, not a list), and record what kind of project this is as the `PROJECT_PROFILE` coverage record. Add one investigation per derived area to the Phase2 manifest (`CROSS_CUTTING` when it spans the repository, `DOMAIN` when it belongs to one domain) with `"project_area": "<NAME>"` and the specialist's questions in `questions`. Do not examine them here.
+**When the source fits one session.** If `scan.md` says under `## Size` that the source fits one session's reading, do not plan one investigation per area or per domain; that would read the same few files once per topic. Plan instead: (a) **one sweep**, a `CROSS_CUTTING` investigation scoped to the whole repository that covers every audit area and every derived area in a single reading, with `"concerns": [<each AREA it covers>]`, `"project_areas": [<each derived NAME>]` where there are any, and each area's questions kept in `questions` under the area's name as its checklist; (b) **one deep investigation per high-stake group that exists in the project**: money (everything that can spend it; this one carries `"concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE"`), access and identity, and data (durability, personal data, deletion). Each deep investigation owns the domain nodes and the end-to-end flows on its path, as type `END_TO_END` or `CROSS_CUTTING`. A domain outside those groups is covered by the sweep. No question the per-area plan would have asked is dropped: it moves into the checklist of the investigation that covers it. Above that size, plan one investigation per area as the previous paragraph says.
+
+**Areas this project adds.** The classification in §2 is not only a label: use it. Derive the areas a specialist in this kind of project would add, as `common/12_AUDIT_AREAS.md` §5 defines (the five questions, not a list), and record what kind of project this is as the `PROJECT_PROFILE` coverage record. Add one investigation per derived area to the Phase2 manifest (`CROSS_CUTTING` when it spans the repository, `DOMAIN` when it belongs to one domain) with `"project_area": "<NAME>"` and the specialist's questions in `questions`; when the source fits one session, the derived areas join the sweep instead (`project_areas`, previous paragraph). Do not examine them here.
 
 
 <!-- SOURCE-END phases/01_UNIVERSAL_SYSTEM_XRAY.md -->
 
 
-<!-- SOURCE-BEGIN phases/02_DOMAIN_DEEP_AUDIT.md sha256=6220801c397b5c012525728f4db78ef96eaa96b89c846c9278776bb518c491c8 -->
+<!-- SOURCE-BEGIN phases/02_DOMAIN_DEEP_AUDIT.md sha256=d8d17efebc52fa0fea25cbb3e173cddbbd4be95363341bb75707dcf58747fc7a -->
 
 # PHASE 2 — DOMAIN DEEP AUDIT
 ## Evidence-Based Internal Mechanism, Cross-Cutting and End-to-End Investigation
@@ -1239,6 +1262,8 @@ Where present, also assign: **threat modelling** (STRIDE-style trust boundaries,
 
 Canonical: `common/12_AUDIT_AREAS.md`. A `CROSS_CUTTING` investigation whose `concern` is an audit area applies that area's "examine / counts / refutes" rules across its whole scope, whatever the stack. Record every issue the evidence supports as a finding with the area's `concerns` value — there is no cap, and an observation left only in the dossier is not a finding. The dossier states what was examined and what was not opened, so that Stage 3 can write the area's coverage record. DOMAIN and END_TO_END investigations tag what they find in these areas the same way instead of leaving it for the area investigation.
 
+An investigation that lists several areas in `concerns` is a **sweep**: read the repository once, apply each listed area's rules, and work through each area's checklist in `questions`. Its dossier has one section per area that says what was examined and what was not opened, so that Stage 3 can write a coverage record for every area; an area with nothing to report still gets its section. The same holds for the names in `project_areas`. A deep investigation for a high-stake group (money, access and identity, data) owns the domains and end-to-end flows on its path and applies the DOMAIN, CROSS_CUTTING and END_TO_END requirements above to them in one dossier.
+
 An investigation that carries `project_area` examines an area derived from this project (`common/12_AUDIT_AREAS.md` §5; read that section first). Work as a specialist in this kind of project would: answer the questions the manifest lists, add the ones it missed, and check each against the code under the same rules (evidence, refute first, no cap). Findings take the nearest `concerns` value and name the area in `project_areas`. The dossier states why the area applies, what was asked and what was not checked, so that Stage 3 can write the area's `PROJECT:<NAME>` coverage record.
 
 
@@ -1319,7 +1344,7 @@ Canonical: `common/12_AUDIT_AREAS.md`. In this stage: converge the area findings
 <!-- SOURCE-END phases/03_CROSS_SYSTEM_AUDIT.md -->
 
 
-<!-- SOURCE-BEGIN phases/04_ENGINEERING_BLUEPRINT.md sha256=238bcacc25ffdfdae4f48e7abfbe4151c7fff24d1b4e5837317e26c267dd685a -->
+<!-- SOURCE-BEGIN phases/04_ENGINEERING_BLUEPRINT.md sha256=994de26b65082f8270210a790a5bdb2b4f2469959f393ebea17b7f0eee56bd71 -->
 
 # PHASE 4 — TARGET ARCHITECTURE & ENGINEERING BLUEPRINT
 
@@ -1335,6 +1360,8 @@ Principal Architect + Technical Program Planner. Turn the Stage 0 approved targe
 - Evidenced findings, uncertainties, risks, dependency and root-cause graphs.
 
 **If an OPEN product decision exists, do not design the target architecture on a wrong assumption.** Present the options and request user approval. While some areas remain open, a draft plan may be produced for safe and independent areas.
+
+**Assumptions and fix choices come to the owner here, once.** List every assumption from `00-product-truth/assumptions.md` that a work package rests on under "Assumptions for you to check" in the plan, as one list the owner can correct in one reply. Where a fix has more than one reasonable design, propose one in its work package and name the alternative; the owner accepts or changes it at the plan decision. Send neither back to the interview unless the owner's intent itself is missing.
 
 ## Solution decision matrix
 
@@ -1764,7 +1791,7 @@ Record `stage --stage 04 --status COMPLETE` when the packages, briefs and `plan.
 <!-- SOURCE-END phases/LITE_04.md -->
 
 
-<!-- SOURCE-BEGIN orchestrator/AUTOPILOT.md sha256=91385927189cc27933db5833b6fd3eda4b6be21762bac9b3dee341e51bd951f7 -->
+<!-- SOURCE-BEGIN orchestrator/AUTOPILOT.md sha256=2a1ebe3ddf02df6f42b56ff93f53ec3146aadb3d6b71e00e21043179a118e4ee -->
 
 # AUTOPILOT — one main session runs the whole process
 
@@ -1777,6 +1804,7 @@ You are the **main session**. You manage the X-RAY process for one project from 
 1. `xray next` — if no project exists yet, ask the owner which profile fits (QUICK: understand it in one session; LITE: understand, plan and make approved changes; FULL: large or high-stakes system), then run `xray init --profile <P> --owner-channel chat`. The record is created inside the project as `.xray/` and kept out of Git on that machine; add `--outside` only when the owner wants it next to the project instead. If `init` says a record already exists, continue that one: never create a second record, and run `xray reset` only when the owner asks for a fresh start in their own words (`xray reset --relayed --statement "<their words>"`; nothing is deleted, the old record is archived).
 2. Do what the first line of `xray next` says:
    - **`xray run <stage> …`** → run it with `--harness none`. It prints one line (`Read <launch file> and follow it exactly.`). Start a **new sub-session** and give it exactly that line, plus: "Report back: what you completed, the questions you have for the owner, and anything you could not do." Never paraphrase, extend or summarise the launch file for it, and never reuse a sub-session for another stage.
+   - The first `xray run 00A` scans the project and prints a `SIZE` line. Tell the owner once, in one line, what was measured. When the line says the source fits one session's reading, add that LITE is usually enough for a project this small and that `xray profile LITE` switches at any time; the owner decides, and you never switch for them.
    - When the sub-session returns, run `xray done --harness <harness> --model <model>` and read its output. A `VIOLATION` or a handoff warning means the stage is not finished: tell the owner what happened, then start a new sub-session for the same stage (`xray run <stage>` again) with the warning quoted.
    - **Source changed / findings marked for a new look** → run `xray refresh` and tell the owner in two lines what changed and which findings rest on it. Ask whether the change is theirs and finished; on their yes run `xray snapshot-source --reason "<their words>"`, then the session `xray next` names. Marked findings stay marked until a session has collected evidence for them again; never plan or fix on a marked finding.
    - **Decision point** → see "Owner decisions".
@@ -1786,7 +1814,7 @@ Tell the owner in one or two lines what just finished and what starts next, each
 
 ## Interviews and questions
 
-Stages 00A and 00B are interviews. The sub-session returns its questions; you put them to the owner **all of them, grouped by topic, with the sub-session's suggested answer for each**. There is no limit on questions: do not drop, merge or pre-answer any. Send the owner's answers back verbatim to the same sub-session (or, if it has ended, record them and start a new session for the stage). Repeat while the sub-session has follow-up questions. An interview stage that came back with questions is `PARTIAL` by design: it cannot be recorded `COMPLETE` while a question it recorded has not been put to the owner, so asking the owner is how it moves on.
+Stages 00A and 00B are interviews. The sub-session returns a confirm list (what the documents and the code already say, for the owner to confirm) and its questions. Put the list to the owner **as one item, whole and in its order**; one reply covers it ("all correct", or the lines they add to, correct or reject). Then put the questions to the owner, **all of them, grouped by topic, with the sub-session's suggested answer for each**. There is no limit on questions: do not drop, merge or pre-answer any, and never answer a list line for the owner. When the sub-session also returns derived statements (what follows from the owner's earlier answers), show them as they are, before the next stage starts, also when the sub-session has already recorded its stage `COMPLETE`; they need no reply. A correction the owner makes while the interview is still open is passed on like any answer. One that arrives after the stage has closed is recorded with `xray answer <DS-ID> "<the owner's words>" --relayed`: the next session reads it, and no further session of the interview is started for it. Send the owner's answers back verbatim to the same sub-session (or, if it has ended, record them and start a new session for the stage). Repeat while the sub-session has follow-up questions. An interview stage that came back with questions is `PARTIAL` by design: it cannot be recorded `COMPLETE` while a question it recorded has not been put to the owner or a confirm-list line has no reply from them, so asking the owner is how it moves on.
 
 Pass the owner's answers on **verbatim**: write them unedited to a file under `00-product-truth/` in the sidecar (for example `owner-answers-round-1-raw.md`) and point the sub-session at it; add your own reading of unclear words only as a separate, labelled note. Remove e-mail addresses and other personal details of people before saving. When the sub-session reports that an answer settles a recorded question, record it with `xray answer <UNK-ID> "<the owner's words>" --relayed`.
 

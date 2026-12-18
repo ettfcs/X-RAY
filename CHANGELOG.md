@@ -1,5 +1,18 @@
 # Changelog — Universal System Engineering Pipeline (X-RAY)
 
+## Unreleased — ask by what is at stake, read a small project once
+
+Not a release: package and engine stay 5.4, data schema stays 4.0 (two optional fields on an investigation in the manifest, `concerns` and `project_areas`; existing records validate unchanged).
+
+- **What a source already says goes to the owner as one list.** The full interview turned every topic a document or the code answers into a question of its own. Those lines now go on one confirm list (`00-product-truth/confirm-list.json`), the ones that touch money, access or data first, and the owner answers the list in one reply. Each line carries that reply in one of four forms: `CONFIRMED`, `ADDED: …` (yes, and the owner said more), `CORRECTED: …` or `REJECTED: …`. Stages 00A and 00B cannot be recorded `COMPLETE` while a line has no reply, or one in none of the four forms. The foundations are still always confirmed with the owner.
+- **Which questions exist.** Before a question is written, four tests run in order (`common/04_PRODUCT_TRUTH_INTERVIEW_ENGINE.md` §D2): a source answers it (a line on the list); it follows from what the owner said (a derived statement, written down with an id and shown to the owner, no reply needed); the decision was already asked (one decision is one question, asked once for every feature it covers); the answer changes nothing in this audit (an assumption, written down). How a hole should be fixed is proposed in the stage 04 plan, not asked in the interview. There is still no limit by number, and what is asked is still never dropped.
+- **Depth follows what is at stake.** Money, access and identity, personal data and what cannot be undone are asked in depth; every other area gets its one line and its assumptions. A round that adds no new decision ends the interview.
+- **The owner reads every derived statement and can correct one after its stage has closed.** `xray done` says so when an interview session closes. `xray answer DS-012 "…"` records the correction in `owner-answers.md`, which the next session's launch file names; no further interview session is started for it.
+- **A project that fits one session is read once.** `scan` reports the size of the source. At up to 80 source files and 6,000 lines the first `xray run 00A` says so, and stage 01 plans one sweep over every audit area plus one deep investigation for each high-stake group, instead of one investigation per area. Every area still gets its own coverage record, a file the scan cannot count switches the rule off, and the owner can keep the per-area plan.
+- **The plan shows the assumptions.** Stage 04 lists the assumptions its work packages rest on for the owner to check, and names the alternative for each fix design it proposes.
+- **Tests:** 284 in total (17 new in `tests/test_lighter_rules.py`).
+- **Not changed:** QUICK and LITE, the two approvals, and what each stage records.
+
 ## Unreleased — other coding agents, two approvals, interviews that ask
 
 Not a release: package and engine stay 5.4, data schema stays 4.0 (one optional field on open questions, `put_to_owner`; existing records validate unchanged).

@@ -1202,8 +1202,47 @@ def scan(repo: Path, paths: list[str]) -> dict:
     }
     result["long_line_files"] = long_lines[:MAX_HITS]
     result["files_not_searched_in_time"] = out_of_time
+    result["size"] = _size(result, unknown_ext)
     result["blind_spots"] = _blind_spots(result, code_files, entry_files, unknown_ext, refs)
     return result
+
+
+# How much source one session can read end to end and still have room to work. At or below
+# it, stage 01 plans one sweep that reads everything once instead of one investigation per
+# audit area. Counted, never guessed: a file the scan could not count switches the rule off.
+ONE_SESSION_FILES = 80
+ONE_SESSION_LINES = 6000
+
+
+def _size(result: dict, unknown_ext: Counter) -> dict:
+    files = sum(row["files"] for row in result["languages"])
+    lines = sum(row["lines"] for row in result["languages"])
+    uncounted = sum(unknown_ext.values()) + result["files_not_searched_in_time"]
+    return {
+        "source_files": files,
+        "source_lines": lines,
+        "files_not_counted": uncounted,
+        "fits_one_session": bool(files)
+        and files <= ONE_SESSION_FILES
+        and lines <= ONE_SESSION_LINES
+        and not uncounted,
+    }
+
+
+def size_line(size: dict) -> str:
+    """One sentence on the measured size, for the report and for the owner."""
+    text = f"{size['source_files']} source files, {size['source_lines']} lines"
+    if size["fits_one_session"]:
+        return (
+            f"{text}: the source fits one session's reading (at most {ONE_SESSION_FILES} files and "
+            f"{ONE_SESSION_LINES} lines), so one sweep can cover every audit area."
+        )
+    if size["files_not_counted"]:
+        return (
+            f"{text} counted, {size['files_not_counted']} file(s) not counted (unknown type or out of time): "
+            "size not established, so investigations are planned per area."
+        )
+    return f"{text}: more than one session reads end to end, so investigations are planned per area."
 
 
 TOKEN_CHAIN = re.compile(r"[A-Za-z0-9_\-]+(?:\.[A-Za-z0-9_\-]+)*")
@@ -1662,6 +1701,8 @@ def render(result: dict) -> str:
         "“no pattern matched”, never “nothing there”. For every line here, build that part of the "
         "inventory by reading the code, and say in your coverage records what you read.\n",
         "\n".join(f"- {' '.join(str(line).split())}" for line in blind) + "\n",
+        "## Size",
+        size_line(result["size"]) + "\n" if result.get("size") else "",
         "## Languages",
         _table(result["languages"], ["language", "files", "lines"]),
         "## Top-level layout",

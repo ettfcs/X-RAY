@@ -162,6 +162,40 @@
               "REFERENCE_MATERIAL",
               "DEVOPS"
             ]
+          },
+          "concerns": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE",
+                "SECURITY",
+                "PRIVACY",
+                "SUPPLY_CHAIN",
+                "RELIABILITY",
+                "PERFORMANCE",
+                "OPERABILITY",
+                "DATA_INTEGRITY",
+                "AI_SAFETY",
+                "ACCESSIBILITY",
+                "COMPLIANCE",
+                "COST_EFFICIENCY",
+                "API_SURFACE",
+                "CODE_QUALITY",
+                "DEAD_CODE",
+                "GHOST_REFERENCE",
+                "DOCUMENTATION",
+                "AGENT_DIRECTIVES",
+                "REFERENCE_MATERIAL",
+                "DEVOPS"
+              ]
+            }
+          },
+          "project_areas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
         "additionalProperties": true

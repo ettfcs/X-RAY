@@ -101,7 +101,7 @@ One coverage record per area, also when nothing was found:
 ## 4 — Where the sweep happens
 
 - **QUICK and LITE:** in stage 01, after the map and the financial inventory (`phases/QUICK_XRAY.md` §4b). All areas, one session.
-- **FULL:** stage 01 plans one `CROSS_CUTTING` investigation per area in the investigation manifest (`concern` = the area), or records why an area is not applicable; stage 02 runs them; stage 03 writes the area coverage records after cross-system comparison.
+- **FULL:** stage 01 plans one `CROSS_CUTTING` investigation per area in the investigation manifest (`concern` = the area), or records why an area is not applicable; stage 02 runs them; stage 03 writes the area coverage records after cross-system comparison. When the scan says the source fits one session's reading, stage 01 plans one sweep investigation for all areas (`concerns` lists them) plus one deep investigation per high-stake group; every area still gets its own coverage record.
 - `check` warns, and `xray report` shows `NOT ASSESSED`, for every area that has no coverage record once the audit stages are complete. Neither blocks: an owner may decide an area does not matter. An owner who wants an area enforced before release adds it to `required_concerns` in the policy.
 
 ## 5 — Areas this project adds

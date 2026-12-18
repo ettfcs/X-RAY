@@ -13,6 +13,8 @@ Principal Architect + Technical Program Planner. Turn the Stage 0 approved targe
 
 **If an OPEN product decision exists, do not design the target architecture on a wrong assumption.** Present the options and request user approval. While some areas remain open, a draft plan may be produced for safe and independent areas.
 
+**Assumptions and fix choices come to the owner here, once.** List every assumption from `00-product-truth/assumptions.md` that a work package rests on under "Assumptions for you to check" in the plan, as one list the owner can correct in one reply. Where a fix has more than one reasonable design, propose one in its work package and name the alternative; the owner accepts or changes it at the plan decision. Send neither back to the interview unless the owner's intent itself is missing.
+
 ## Solution decision matrix
 
 For each finding / capability: `KEEP`, `REFINE`, `CONSOLIDATE`, `ISOLATE`, `REPLACE`, `RETIRE`, `REBUILD`, `DEFER`, `NO_CHANGE`. Decision criteria: product fit, real root cause, runtime risk, consumer breakage, data ownership, migration and maintenance cost. Avoid needless large rewrites in the name of "clean code".

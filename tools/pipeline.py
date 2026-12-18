@@ -1410,7 +1410,7 @@ def cmd_prepare(args):
         )
     answers = ws / "00-product-truth/owner-answers.md"
     answers_note = (
-        f"\n- **Owner answers since earlier sessions (read; turn into PROPOSED requirements/decisions where they settle a question):** `{answers}`"
+        f"\n- **Owner answers since earlier sessions (read; turn into PROPOSED requirements/decisions where they settle a question; where one corrects a derived statement the owner's words hold: correct the statement and what rests on it if you may write `00-product-truth/`, otherwise work from the owner's words and say so in your handoff):** `{answers}`"
         if answers.is_file()
         else ""
     )
@@ -2304,10 +2304,19 @@ def stage_reading(stage, role, inv_entry, policy):
     files += extra
     if stage == "02" and role == "COORDINATOR":
         files.append("common/02_INVESTIGATION_PARTITIONING.md")
-    if inv_entry and inv_entry.get("concern") == FINANCIAL:
+    # One investigation may carry one area (`concern`) or, as a sweep, several (`concerns`).
+    inv_concerns = set()
+    if inv_entry:
+        inv_concerns = {inv_entry.get("concern"), *(inv_entry.get("concerns") or [])} - {None}
+    if FINANCIAL in inv_concerns:
         files.append("common/10_FINANCIAL_SAFETY_AND_RESOURCE_ABUSE.md")
     if stage in ("01", "03") or (
-        inv_entry and (inv_entry.get("concern") in AUDIT_AREAS or inv_entry.get("project_area"))
+        inv_entry
+        and (
+            inv_concerns & set(AUDIT_AREAS)
+            or inv_entry.get("project_area")
+            or inv_entry.get("project_areas")
+        )
     ):
         # 01 plans the area investigations, 03 closes them; a scoped 02 session needs the
         # definition only when its investigation is an area sweep or an area derived from
@@ -2941,8 +2950,24 @@ def cmd_describe(args):
     )
 
 
+# What follows from the owner's answers is written down without asking (common/04 §D2).
+# The owner reads every such statement and can correct one after its stage has closed.
+DERIVED_STATEMENTS = "00-product-truth/derived-statements.md"
+DERIVED_ID = re.compile(r"DS-\d{3,}")
+
+
+def derived_statement_ids(ws: Path) -> list[str]:
+    """The ids of the derived statements on file, in the order they first appear."""
+    path = ws / DERIVED_STATEMENTS
+    if not path.is_file():
+        return []
+    found = re.findall(rf"(?<![\w-]){DERIVED_ID.pattern}(?![\w-])", path.read_text(encoding="utf-8"))
+    return list(dict.fromkeys(found))
+
+
 def cmd_answer(args):
-    """Owner-only: record the owner's answer to an open question (an owner statement, not an acceptance)."""
+    """Owner-only: record the owner's answer to an open question, or their correction to a
+    derived statement (an owner statement, not an acceptance)."""
     ws = Path(args.workspace).resolve()
     existing(ws)
     ledger = read_json(ledger_path(ws))
@@ -2954,9 +2979,18 @@ def cmd_answer(args):
             print(f"  {u['id']} (blocks stage {u.get('blocks_phase')}): {u.get('question')}")
         if waiting:
             print('Answer one: xray answer <ID> "<your answer>"')
+        derived_ids = derived_statement_ids(ws)
+        if derived_ids:
+            print(
+                f"{len(derived_ids)} derived statement(s) in {DERIVED_STATEMENTS} need no reply. "
+                'Correct one: xray answer <DS-ID> "<your words>"'
+            )
         return 0
-    item = unknowns.get(args.id)
-    if not item:
+    derived = bool(DERIVED_ID.fullmatch(args.id))
+    item = None if derived else unknowns.get(args.id)
+    if derived and args.id not in derived_statement_ids(ws):
+        error(f"{args.id} is not a derived statement in {DERIVED_STATEMENTS}")
+    if not derived and not item:
         error(f"{args.id} is not an open question in the ledger")
     if not args.text or not args.text.strip():
         error("Give the answer as text")
@@ -2977,6 +3011,29 @@ def cmd_answer(args):
         )
     who = args.approver or userconfig.load().get("owner") or "owner"
     now = utc()
+    log = ws / "00-product-truth/owner-answers.md"
+    previous = log.read_text(encoding="utf-8") if log.is_file() else (
+        "# Owner answers\n\nRecorded with `xray answer`. Owner statements: input for requirements and "
+        "decisions, which still need `approve` to become ACCEPTED.\n"
+    )
+    if derived:
+        # Not a ledger record: the statement lives in a document, and the correction reaches
+        # the next session through the same file every launch file names.
+        channel = " (relayed in conversation)" if relayed else ""
+        atom_bytes(
+            log,
+            (
+                previous
+                + f"\n## {args.id} — {now} — {who}\n\n**Correction to derived statement {args.id}** "
+                f"(`{DERIVED_STATEMENTS}`){channel}. The owner's words hold over the record; the statement "
+                f"and what rests on it are still to be corrected.\n\n**A:** {args.text.strip()}\n"
+            ).encode("utf-8"),
+        )
+        print(
+            f"RECORDED the owner's correction to {args.id}. The next session reads {log.name} and "
+            "corrects the statement and what rests on it."
+        )
+        return 0
     item["answer"] = {"text": args.text.strip(), "answered_at": now, "answered_by": who}
     if relayed:
         item["answer"]["channel"] = "RELAYED_CHAT"
@@ -2985,11 +3042,6 @@ def cmd_answer(args):
     if problems:
         error("Answer rejected: " + "; ".join(problems[:5]))
     atom_json(ledger_path(ws), ledger)
-    log = ws / "00-product-truth/owner-answers.md"
-    previous = log.read_text(encoding="utf-8") if log.is_file() else (
-        "# Owner answers\n\nRecorded with `xray answer`. Owner statements: input for requirements and "
-        "decisions, which still need `approve` to become ACCEPTED.\n"
-    )
     atom_bytes(
         log,
         (
@@ -3269,6 +3321,46 @@ def not_put_to_owner(ledger: dict) -> list[str]:
     ]
 
 
+# What the documents and the code already say goes to the owner as one list to confirm
+# (common/04 §F2). A line the owner has not replied to is unfinished interview work too.
+CONFIRM_LIST = "00-product-truth/confirm-list.json"
+
+
+# The four forms of a reply (§F2). A yes that says more than yes is ADDED, so the
+# owner's words stay on the line.
+CONFIRM_REPLY = re.compile(r"CONFIRMED|(?:ADDED|CORRECTED|REJECTED):\s*\S.*", re.DOTALL)
+
+
+def _confirm_lines(ws: Path) -> list[tuple[str, str]]:
+    """(id, reply) of every confirm-list line. No list means no lines."""
+    path = ws / CONFIRM_LIST
+    if not path.is_file():
+        return []
+    try:
+        data = read_json(path)
+    except (OSError, ValueError):
+        error(f"{CONFIRM_LIST} is not valid JSON; repair it before recording the stage COMPLETE.")
+    lines = data.get("lines") if isinstance(data, dict) else None
+    if not isinstance(lines, list):
+        error(f'{CONFIRM_LIST} must be an object with a "lines" list.')
+    return [
+        (str(line.get("id") or f"line {n}"), str(line.get("owner_reply") or "").strip())
+        if isinstance(line, dict)
+        else (f"line {n}", "")
+        for n, line in enumerate(lines, 1)
+    ]
+
+
+def confirm_list_unanswered(ws: Path) -> list[str]:
+    """IDs of confirm-list lines without the owner's reply. No list means nothing waits."""
+    return [line_id for line_id, reply in _confirm_lines(ws) if not reply]
+
+
+def confirm_list_unreadable(ws: Path) -> list[str]:
+    """IDs of confirm-list lines whose reply is in none of the four forms."""
+    return [line_id for line_id, reply in _confirm_lines(ws) if reply and not CONFIRM_REPLY.fullmatch(reply)]
+
+
 def cmd_stage(args):
     """Validated stage-status update. Gates stay owner-only (`approve`)."""
     ws = Path(args.workspace).resolve()
@@ -3292,6 +3384,26 @@ def cmd_stage(args):
                     "(or return the questions to whoever started you), then record on each one what the owner "
                     "said in `put_to_owner` (`add-record --collection unknowns --replace`). Until then record "
                     f"`stage --stage {args.stage} --status PARTIAL`."
+                )
+            unconfirmed = confirm_list_unanswered(ws)
+            if unconfirmed:
+                more = f" (+{len(unconfirmed) - 8} more)" if len(unconfirmed) > 8 else ""
+                error(
+                    f"Stage {args.stage} is an interview and cannot be COMPLETE yet: {len(unconfirmed)} "
+                    f"confirm-list line(s) have no reply from the owner: {', '.join(unconfirmed[:8])}{more}. "
+                    "Put the list to the owner (or return it to whoever started you), then write what they "
+                    f"said on each line in `owner_reply` (`{CONFIRM_LIST}`). Until then record "
+                    f"`stage --stage {args.stage} --status PARTIAL`."
+                )
+            unreadable = confirm_list_unreadable(ws)
+            if unreadable:
+                more = f" (+{len(unreadable) - 8} more)" if len(unreadable) > 8 else ""
+                error(
+                    f"Stage {args.stage} is an interview and cannot be COMPLETE yet: the `owner_reply` of "
+                    f"{len(unreadable)} confirm-list line(s) is in none of the four forms: "
+                    f"{', '.join(unreadable[:8])}{more}. Write each reply as `CONFIRMED` (a plain yes), "
+                    "`ADDED: <their words>` (yes, and the owner said more), `CORRECTED: <their words>` or "
+                    f"`REJECTED: <their words>` (`{CONFIRM_LIST}`)."
                 )
         item["status"] = args.status
         if args.status in ("IN_PROGRESS", "PARTIAL"):
@@ -3667,7 +3779,7 @@ def build_parser():
     q.add_argument("--stop", action="store_true", help="hide the record from Git again")
     q.add_argument("--status", action="store_true", help="only say whether it is local or shared")
     q = stage("answer", cmd_answer, "owner: list open questions or answer one")
-    q.add_argument("id", nargs="?", help="UNK-… id; omit to list open questions")
+    q.add_argument("id", nargs="?", help="UNK-… id, or DS-… to correct a derived statement; omit to list")
     q.add_argument("text", nargs="?")
     q.add_argument("--approver", help="default: `owner` from the user config")
     q.add_argument("--relayed", action="store_true", help="see `approve --relayed`")

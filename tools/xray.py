@@ -219,6 +219,7 @@ def cmd_scan(args):
         f"SCAN {len(paths)} files: {len(result['languages'])} languages, "
         f"{len(result['http_routes'])} route candidates, {len(result['schedules'])} schedule candidates, "
         f"{len(result['billable_providers'])} billable providers\n"
+        f"SIZE {scanner.size_line(result['size'])}\n"
         f"{len(result['blind_spots'])} thing(s) this scan could not see are listed at the top of the report; "
         f"an empty table means no pattern matched, not that nothing is there.\n{out / 'scan.md'}"
     )
@@ -337,6 +338,15 @@ def cmd_done(args):
     label = f"{receipts[-1].get('stage')} {receipts[-1].get('scope') or ''}".strip() if receipts else "session"
     if core.sidecar_git(ws, f"xray: session end {label}"):
         print("Sidecar committed to its own Git history.")
+    if receipts and receipts[-1].get("stage") in core.INTERVIEW_STAGES:
+        derived = core.derived_statement_ids(ws)
+        if derived:
+            # Derived statements need no reply, so nothing else makes sure the owner sees them.
+            print(
+                f"READ-BACK: {core.DERIVED_STATEMENTS} holds {len(derived)} derived statement(s). The owner "
+                "reads the ones this session wrote before the next stage starts; a correction is recorded "
+                'with `xray answer <DS-ID> "<the owner\'s words>"`.'
+            )
     print()
     cmd_next(args)
     return guard or (check if check != 3 else 0)

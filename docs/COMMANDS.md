@@ -55,7 +55,7 @@ Give that instruction to one main agent session (one that can start sub-sessions
 | `xray trust-record` | Owner only: accept a record this machine did not create (`--show` only prints what it holds) |
 | `xray move --in-repo` | Turn an external record into a portable `.xray/` inside the repo (to continue on another machine) |
 | `xray channel` | Show or change who may record your decisions (`terminal`, `chat`) |
-| `xray answer` | List the open questions sessions left for you, or answer one (`xray answer UNK-003 "…"`) |
+| `xray answer` | List the open questions sessions left for you, or answer one (`xray answer UNK-003 "…"`); correct a statement a session derived from your answers (`xray answer DS-012 "…"`) |
 | `xray report` | One-page owner report (also written to `REPORT.md`) |
 | `xray status` / `xray check` | Stage table / mechanical validation (exit 3 = source drift) |
 | `xray scan` | Mechanical inventory of the repository |
