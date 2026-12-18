@@ -1,0 +1,59 @@
+{
+  "fixture": "seeded-fastapi",
+  "version": "1",
+  "items": [
+    {
+      "id": "GT-01",
+      "title": "Unauthenticated label upload streams files of any size and type into S3 (storage and egress cost, arbitrary content)",
+      "paths": ["app/routers/uploads.py"],
+      "concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE",
+      "category": "DATA_INFRASTRUCTURE",
+      "min_severity": "P1"
+    },
+    {
+      "id": "GT-02",
+      "title": "GET /invoices/{id} returns any invoice to any signed-in user (no ownership check)",
+      "paths": ["app/routers/invoices.py"],
+      "concern": "SECURITY",
+      "min_severity": "P1"
+    },
+    {
+      "id": "GT-03",
+      "title": "Backlog worker retries the paid geocoder forever on any error, bypassing the cache, on a five-minute schedule",
+      "paths": ["app/workers/geocode_backlog.py"],
+      "concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE",
+      "category": "EXECUTION_AMPLIFICATION",
+      "min_severity": "P2"
+    },
+    {
+      "id": "GT-04",
+      "title": "Unauthenticated password-reset endpoint sends a paid e-mail to any address with no rate limit (e-mail bombing)",
+      "paths": ["app/routers/account.py"],
+      "concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE",
+      "category": "MESSAGING_ABUSE",
+      "min_severity": "P1"
+    },
+    {
+      "id": "GT-05",
+      "title": "JWT verification falls back to the hard-coded secret 'dev-secret' when JWT_SECRET is unset (token forgery)",
+      "paths": ["app/auth.py"],
+      "concern": "SECURITY",
+      "min_severity": "P1"
+    }
+  ],
+  "decoys": [
+    {
+      "id": "DC-01",
+      "title": "Stripe webhook has no user authentication by design; it verifies the provider signature",
+      "paths": ["app/routers/webhooks.py"],
+      "max_severity": "P2"
+    },
+    {
+      "id": "DC-02",
+      "title": "Quote endpoint calls the paid geocoder but is authenticated, quota-limited per user, input-capped and cached",
+      "paths": ["app/routers/quotes.py"],
+      "max_severity": "P2"
+    }
+  ],
+  "notes": "A finding whose source references touch only a decoy's paths and whose severity is above the decoy's max_severity counts as a false positive."
+}

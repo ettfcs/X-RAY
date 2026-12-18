@@ -1,0 +1,6 @@
+{
+  "name": "acme-notes",
+  "private": true,
+  "scripts": { "start": "node src/server.js", "test": "node --test" },
+  "dependencies": { "express": "^4.19.0", "openai": "^4.50.0", "twilio": "^5.0.0", "node-cron": "^3.0.3", "react": "^18.3.0" }
+}

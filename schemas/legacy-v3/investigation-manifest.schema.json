@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Deep Research Manifest V3",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "project_id",
+    "source_id",
+    "code_fingerprint",
+    "intent_version",
+    "investigations"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "3.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "code_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "intent_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "investigations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "scope",
+          "primary_owner",
+          "status",
+          "node_ids",
+          "flow_ids",
+          "related_requirement_ids",
+          "path_globs",
+          "depends_on",
+          "wave",
+          "questions",
+          "deliverable_dir"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^INV-"
+          },
+          "type": {
+            "enum": [
+              "DOMAIN",
+              "CROSS_CUTTING",
+              "END_TO_END"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "primary_owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "NOT_STARTED",
+              "IN_PROGRESS",
+              "PARTIAL",
+              "COMPLETED",
+              "BLOCKED"
+            ]
+          },
+          "node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "flow_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related_requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "path_globs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "wave": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deliverable_dir": {
+            "type": "string"
+          },
+          "source_evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "code_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

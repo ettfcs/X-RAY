@@ -1,0 +1,48 @@
+{
+  "manifest_version": "4.0",
+  "project_id": "EXAMPLE-ONLY",
+  "code_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "intent_version": "EXAMPLE-UNAPPROVED",
+  "investigations": [
+    {
+      "id": "INV-EXAMPLE-A",
+      "type": "DOMAIN",
+      "title": "Example domain",
+      "scope": "Example only; not project fact",
+      "primary_owner": "owner-a",
+      "status": "NOT_STARTED",
+      "node_ids": [],
+      "flow_ids": [],
+      "related_requirement_ids": [],
+      "path_globs": [],
+      "depends_on": [],
+      "wave": 1,
+      "questions": [
+        "What is this domain's responsibility?"
+      ],
+      "deliverable_dir": "02-domain-audits/investigations/INV-EXAMPLE-A"
+    },
+    {
+      "id": "INV-EXAMPLE-FLOW",
+      "type": "END_TO_END",
+      "title": "Example flow",
+      "scope": "Example only; not project fact",
+      "primary_owner": "owner-flow",
+      "status": "NOT_STARTED",
+      "node_ids": [],
+      "flow_ids": [],
+      "related_requirement_ids": [],
+      "path_globs": [],
+      "depends_on": [
+        "INV-EXAMPLE-A"
+      ],
+      "wave": 2,
+      "questions": [
+        "How does the flow cross a domain boundary?"
+      ],
+      "deliverable_dir": "02-domain-audits/investigations/INV-EXAMPLE-FLOW"
+    }
+  ],
+  "source_id": "example-local-source-0001",
+  "code_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

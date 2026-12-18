@@ -1,0 +1,540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manual Pipeline State v4.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "framework_version",
+    "project_id",
+    "source_id",
+    "project_name",
+    "source_repo_path",
+    "engineering_workspace_path",
+    "code_baseline",
+    "intent_baseline",
+    "manual_stage_selection",
+    "stage_order",
+    "stages"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "4.0"
+    },
+    "framework_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "project_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_repo_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engineering_workspace_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manual_stage_selection": {
+      "const": true
+    },
+    "stage_order": {
+      "const": [
+        "00A",
+        "01",
+        "00B",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ]
+    },
+    "code_baseline": {
+      "type": "object",
+      "required": [
+        "branch",
+        "commit",
+        "mode",
+        "source_id",
+        "fingerprint",
+        "manifest_path",
+        "captured_at",
+        "capture_id"
+      ],
+      "properties": {
+        "branch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "GIT_WORKTREE",
+            "FILESYSTEM_SNAPSHOT"
+          ]
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "manifest_path": {
+          "type": "string"
+        },
+        "captured_at": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "capture_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "intent_baseline": {
+      "type": "object",
+      "required": [
+        "version",
+        "approval_state",
+        "snapshot_path",
+        "sha256_manifest",
+        "owner_approval_ref"
+      ],
+      "properties": {
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval_state": {
+          "enum": [
+            "DRAFT",
+            "PARTIAL",
+            "APPROVED"
+          ]
+        },
+        "snapshot_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256_manifest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner_approval_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "stages": {
+      "type": "object",
+      "required": [
+        "00A",
+        "01",
+        "00B",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "00A": {
+          "type": "object",
+          "required": [
+            "status",
+            "gate",
+            "artifacts"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_STARTED",
+                "IN_PROGRESS",
+                "PARTIAL",
+                "COMPLETE",
+                "BLOCKED"
+              ]
+            },
+            "gate": {
+              "enum": [
+                "UNASSESSED",
+                "PASS",
+                "CONDITIONAL",
+                "BLOCKED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gate_approval": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "01": {
+          "type": "object",
+          "required": [
+            "status",
+            "gate",
+            "artifacts"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_STARTED",
+                "IN_PROGRESS",
+                "PARTIAL",
+                "COMPLETE",
+                "BLOCKED"
+              ]
+            },
+            "gate": {
+              "enum": [
+                "UNASSESSED",
+                "PASS",
+                "CONDITIONAL",
+                "BLOCKED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gate_approval": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "00B": {
+          "type": "object",
+          "required": [
+            "status",
+            "gate",
+            "artifacts"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_STARTED",
+                "IN_PROGRESS",
+                "PARTIAL",
+                "COMPLETE",
+                "BLOCKED"
+              ]
+            },
+            "gate": {
+              "enum": [
+                "UNASSESSED",
+                "PASS",
+                "CONDITIONAL",
+                "BLOCKED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gate_approval": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "02": {
+          "type": "object",
+          "required": [
+            "status",
+            "gate",
+            "artifacts"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_STARTED",
+                "IN_PROGRESS",
+                "PARTIAL",
+                "COMPLETE",
+                "BLOCKED"
+              ]
+            },
+            "gate": {
+              "enum": [
+                "UNASSESSED",
+                "PASS",
+                "CONDITIONAL",
+                "BLOCKED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gate_approval": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "03": {
+          "type": "object",
+          "required": [
+            "status",
+            "gate",
+            "artifacts"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_STARTED",
+                "IN_PROGRESS",
+                "PARTIAL",
+                "COMPLETE",
+                "BLOCKED"
+              ]
+            },
+            "gate": {
+              "enum": [
+                "UNASSESSED",
+                "PASS",
+                "CONDITIONAL",
+                "BLOCKED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gate_approval": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "04": {
+          "type": "object",
+          "required": [
+            "status",
+            "gate",
+            "artifacts"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_STARTED",
+                "IN_PROGRESS",
+                "PARTIAL",
+                "COMPLETE",
+                "BLOCKED"
+              ]
+            },
+            "gate": {
+              "enum": [
+                "UNASSESSED",
+                "PASS",
+                "CONDITIONAL",
+                "BLOCKED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gate_approval": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "05": {
+          "type": "object",
+          "required": [
+            "status",
+            "gate",
+            "artifacts"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_STARTED",
+                "IN_PROGRESS",
+                "PARTIAL",
+                "COMPLETE",
+                "BLOCKED"
+              ]
+            },
+            "gate": {
+              "enum": [
+                "UNASSESSED",
+                "PASS",
+                "CONDITIONAL",
+                "BLOCKED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gate_approval": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "06": {
+          "type": "object",
+          "required": [
+            "status",
+            "gate",
+            "artifacts"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_STARTED",
+                "IN_PROGRESS",
+                "PARTIAL",
+                "COMPLETE",
+                "BLOCKED"
+              ]
+            },
+            "gate": {
+              "enum": [
+                "UNASSESSED",
+                "PASS",
+                "CONDITIONAL",
+                "BLOCKED"
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gate_approval": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "instruction_package_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Package/prompt version when state was created or migrated; each later session has a separate immutable launch receipt."
+    }
+  }
+}

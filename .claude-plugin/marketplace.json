@@ -1,0 +1,13 @@
+{
+  "name": "x-ray",
+  "owner": {
+    "name": "ettfcs"
+  },
+  "plugins": [
+    {
+      "name": "xray",
+      "source": "./",
+      "description": "Audit any software project end to end and fix what it finds only with the owner's approval."
+    }
+  ]
+}

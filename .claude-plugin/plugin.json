@@ -1,0 +1,11 @@
+{
+  "name": "xray",
+  "description": "Audit any software project end to end: what it costs to run and where a bill can run away, security, entry points, dead and ghost code, code quality, documentation, agent instruction files, build and deploy. Findings come with evidence; nothing in the project changes without the owner's approval.",
+  "author": {
+    "name": "ettfcs"
+  },
+  "homepage": "https://github.com/ettfcs/X-RAY",
+  "repository": "https://github.com/ettfcs/X-RAY",
+  "license": "MIT",
+  "keywords": ["audit", "cost", "security", "code-quality", "dead-code", "review"]
+}

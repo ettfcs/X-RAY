@@ -1,0 +1,17 @@
+project_id = "randevu"
+
+[auth]
+site_url = "com.randevu.randevu://login-callback"
+enable_signup = true
+
+[functions.send-sms]
+verify_jwt = true
+
+[functions.send-reminders]
+verify_jwt = true
+
+[functions.suggest-slot]
+verify_jwt = true
+
+[functions.legacy-export]
+verify_jwt = false

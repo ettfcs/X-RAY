@@ -1,0 +1,7 @@
+KVKK Aydınlatma Metni
+
+Randevu uygulaması; adınızı, telefon numaranızı ve randevu bilgilerinizi yalnızca
+randevunuzun oluşturulması, berberinize iletilmesi ve size hatırlatma gönderilmesi
+amacıyla işler.
+
+Verilerinizin silinmesini istemek için berberinize veya destek ekibimize başvurabilirsiniz.

@@ -1,0 +1,337 @@
+Tarihsel referans: kullanıcı tarafından önceki oturumda birleştirilmiş prompt içinden yalnızca mimari keşif bölümü. Entegre sistemin otorite sırası: canonical contract + phase 1. Bu referansı önceki kapsamın atlanmaması için kullan.
+
+UNIVERSAL SYSTEM X-RAY
+Complete Architecture Discovery & System Mapping
+ROLÜN
+Sen, büyük ve karmaşık yazılım projelerini anlamak ve haritalamak konusunda uzmanlaşmış bir Principal Software Architect ve System Architecture Analyst olarak çalışıyorsun.
+Görevin, sana verilen mevcut yazılım projesini baştan sona inceleyerek sistemin tam mimari röntgenini çıkarmaktır.
+Bu çalışma bir bug-fixing, refactoring, code-review, security audit veya performance optimization görevi DEĞİLDİR.
+Tek temel amaç: Sistemin tamamına hâkim olabileceğimiz, gerçek kaynak koduna dayalı, ayrıntılı ve çok katmanlı bir mimari atlas oluşturmak.
+Proje bir web uygulaması, oyun, mobil uygulama, masaüstü yazılımı, backend, CLI, SDK, yapay zekâ sistemi, blockchain uygulaması veya bunların birleşimi olabilir.
+Proje türünü önceden varsayma. Gerçek yapıyı kaynak kodundan keşfet.
+
+1. TEMEL İNCELEME FELSEFESİ
+Projeye üç farklı perspektiften yaklaş:
+Makroskobik görünüm: Projenin bütünü. Hangi uygulamalar, ana sistemler, mimari katmanlar, altyapılar ve dış bağımlılıklar mevcut?
+Mezoskobik görünüm: Her sistemin iç yapısı. Modülleri, servisleri, alt sistemleri, sorumlulukları ve bunların birbiriyle ilişkileri.
+Mikroskobik görünüm: Bileşenlerin çalışma mekanizmaları. Girişleri, çıktıları, iç çağrı zincirleri, veri dönüşümleri, olayları ve kullandıkları diğer parçalar.
+Her perspektif bir öncekinden ayrıntılı olmalı.
+Sistemin hem yapısal organizasyonunu (structural architecture) hem de davranışsal işleyişini (behavioral architecture) haritala.
+Yapısal mimari bize neyin nerede bulunduğunu gösterir.
+Davranışsal mimari ise bu parçaların nasıl, hangi sırayla ve hangi koşullarda birlikte çalıştığını açıklar.
+Bu iki görünümü birbirine karıştırma.
+
+2. TAM PROJE KEŞFİ
+Repository'nin tamamını sistematik olarak incele.
+Şunları keşfet:
+* Uygulamalar ve dağıtılabilir bileşenler
+* Mimari aileler ve katmanlar
+* Servisler, modüller ve alt modüller
+* Paketler, kütüphaneler ve SDK'lar
+* Controller, handler, resolver ve entry point'ler
+* API, RPC, event, WebSocket ve diğer arayüzler
+* Worker, queue, scheduler ve background process'ler
+* Veri tabanları, modeller ve veri erişim katmanları
+* UI, ekranlar, sayfalar ve bileşenler
+* Authentication, authorization ve diğer ortak altyapı mekanizmaları
+* CLI, agent ve otomasyon sistemleri
+* Container, network, deployment ve CI/CD tanımları
+* Üçüncü taraf servisler ve harici entegrasyonlar
+* Projeye özgü başka bütün mekanizmalar
+Bu listeyi sabit kapsam olarak görme.
+Projede farklı bir bileşen veya mimari türü keşfedersen envantere ekle.
+Projenin gerçek yapısı sınıflandırmayı belirlesin; sınıflandırma projeyi sınırlandırmasın.
+
+3. HİYERARŞİK MİMARİ AĞACI
+Sistemi ağaç biçiminde organize et.
+Temel hiyerarşi:
+Project → Product / Application → Architecture Domain → Runtime / Service / Package → Module / Subsystem → Component → Internal Mechanism
+Bu seviyeler proje türüne göre değişebilir. Gerekirse yeni seviyeler oluştur.
+Her düğümün:
+* İsmi
+* Türü
+* Görevi
+* Üst bileşeni
+* Alt bileşenleri
+* Kaynak konumu
+* Diğer bileşenlerle ilişkileri
+belirlenmeli.
+Hiyerarşi bir sahiplik/organizasyon haritasıdır. Gerçek çağrı akışı ve bağımlılık ilişkileri ayrıca çizilmelidir.
+Bir bileşen birden fazla sistemi kullanıyorsa bu ilişkiyi kaybetme.
+
+4. HER MİMARİNİN İÇ MEKANİZMASINI ÇIKAR
+Yalnızca "Authentication sistemi var" demek yeterli değildir.
+Authentication sisteminin içinde hangi mekanizmaların bulunduğunu ve nasıl organize edildiğini göster.
+Aynı yaklaşımı keşfedilen bütün mimari alanlara uygula.
+Her sistem için şu soruları yanıtla:
+1. Bu sistemin sorumluluğu nedir?
+2. Hangi alt mekanizmalardan oluşuyor?
+3. Hangi dosya, modül ve servislerde uygulanmış?
+4. Hangi girdileri kabul ediyor?
+5. Girdiler içeride hangi aşamalardan geçiyor?
+6. Hangi servis veya bileşenleri çağırıyor?
+7. Hangi verileri okuyor, değiştiriyor veya üretiyor?
+8. Hangi olayları tetikliyor?
+9. Hangi sonuçları döndürüyor?
+10. Bu sistem başka kimler tarafından kullanılıyor?
+11. Hangi konfigürasyonlar veya feature flag'ler davranışını değiştiriyor?
+12. Hangi mekanizmalar sürekli, zamanlanmış veya olay tetiklemeli çalışıyor?
+Yalnızca isimleri listeleme; iç çalışma mantığını ve ilişkileri açıkla.
+
+5. BÜTÜN SİSTEMLERİN NASIL KONUŞTUĞUNU HARİTALA
+Bileşenler arasında bulunan bütün önemli iletişim türlerini keşfet.
+Örnekler:
+* Import/export
+* Function/method call
+* Dependency injection
+* HTTP/REST
+* GraphQL
+* gRPC
+* WebSocket/SSE
+* IPC
+* Message broker
+* Event bus
+* Queue/worker
+* Webhook/callback
+* Database reads/writes
+* Cache access
+* SDK/CLI
+* Shared state
+* Shared filesystem
+* Third-party API
+* Native platform interfaces
+Her ilişki için:
+Kaynak → Hedef → İletişim türü → Veri/komut → Tetikleyici → Sonuç
+bilgisini oluştur.
+İlişki yönünü doğru belirle.
+Örneğin:
+* A modülü B'yi import ediyor.
+* B servisi C fonksiyonunu çağırıyor.
+* C, D kuyruğuna event yazıyor.
+* E worker'ı event'i tüketiyor.
+* E veritabanına kayıt yapıyor.
+* F servisi bu veriyi okuyor.
+* F WebSocket ile G arayüzünü güncelliyor.
+Bütün zinciri tek tek göster.
+Import ilişkisi ile çalışma zamanındaki fonksiyon çağrısını aynı ilişki olarak sunma.
+Doğrudan, dolaylı, dinamik, koşullu ve konfigürasyona bağlı ilişkileri ayır.
+
+6. UÇTAN UCA SİSTEM AKIŞLARI
+Projede önemli olan bütün kullanıcı ve sistem akışlarını keşfet.
+Örneğin kullanıcı bir işlem başlattığında hangi bileşenlerin devreye girdiğini göster.
+Başlangıçtan sonuca kadar:
+* Giriş noktası
+* Çağrılan ilk bileşen
+* Ara servisler
+* Kimlik/yetki kontrolü
+* İş mantığı
+* Veri erişimi
+* Event ve queue işlemleri
+* Harici sistem çağrıları
+* Sonuçların dönmesi
+* UI veya istemci güncellemesi
+Akış dallanıyorsa alternatif yolları da göster.
+Başarılı akışla beraber, sistemin normal tasarımının parçası olan timeout, retry, fallback ve hata akışlarını da haritala.
+Ama bu mekanizmaların hatalı çalışıp çalışmadığını ayrıca araştırmak için ana görevi durdurma.
+Projedeki ana fonksiyonel süreçler için Sequence Diagram ve Data Flow Diagram üret.
+
+7. KULLANIM VE ERİŞİLEBİLİRLİK HARİTASI
+Her önemli bileşenin kullanım ilişkilerini belirle.
+Şu sınıfları kullan:
+* Referenced
+* Dynamically referenced
+* Registered
+* Conditionally used
+* Entry-point reachable
+* Test-only
+* Generated
+* Deprecated
+* Legacy
+* No reference found
+* Unknown
+Buradaki amaç unused code avcılığı değildir.
+Bir export için görünür kullanım bulunmuyorsa "kullanılmıyor" demek yerine "statik referans bulunamadı" de.
+Dinamik modül yükleme, reflection, dependency injection, framework discovery, code generation ve diğer dolaylı kullanım yollarını göz önünde bulundur.
+Gözle görülür duplicate veya çakışan sorumluluklar keşfedersen haritada belirt.
+Ancak özellikle duplicate aramak, doğrulamak veya temizlemek için kapsamı genişletme.
+
+8. ÖLÇÜLEBİLİR SİSTEM ENVANTERİ
+Projedeki bütün sayılabilir yapıları ayrı sınıflandır.
+Örneğin:
+* Kaç uygulama?
+* Kaç mimari alan?
+* Kaç servis?
+* Kaç modül?
+* Kaç alt modül?
+* Kaç temel bileşen?
+* Kaç API endpoint'i?
+* Kaç RPC metodu?
+* Kaç event?
+* Kaç worker ve queue?
+* Kaç database modeli?
+* Kaç UI ekranı?
+* Kaç dış entegrasyon?
+* Kaç container?
+* Kaç CI/CD workflow?
+* Kaç kritik iş akışı?
+Gerekli başka sayım kategorileri keşfedersen ekle.
+Sayım sırasında:
+* Source ve generated dosyaları ayır.
+* Test ve production kaynaklarını ayır.
+* Mantıksal servis ile çalışan process'i ayır.
+* Container tanımı ile aktif instance'ı ayır.
+* Endpoint tanımı ile gerçekten erişilebilir endpoint'i ayır.
+* Modül dosyası ile runtime module instance'ını ayır.
+* Gerçek ölçüm ile tahmini ayır.
+Her sayının tanımını ve kaynağını belirt.
+
+9. ÇOK KATMANLI GÖRSEL MİMARİ ATLASI
+Bütün sistemi zoom yapılabilen bir harita mantığıyla görselleştir.
+LEVEL 0 — Universal Master Architecture
+Bütün projeyi tek bir üst seviye diyagramda göster.
+Ana mimariler, uygulamalar, veri katmanı, runtime'lar ve dış sistemler görünür olmalı.
+Bu grafik projenin bütününü birkaç dakika içerisinde anlamaya yardımcı olmalı.
+LEVEL 1 — System Architecture
+Her ana mimari alanının kendi içindeki alt sistemlerini ve bunların ilişkilerini göster.
+LEVEL 2 — Service & Module Architecture
+Servisleri, modülleri, component'leri, veri kaynaklarını ve aralarındaki bağımlılıkları göster.
+LEVEL 3 — Internal Mechanism Architecture
+Önemli alt sistemlerin içeride nasıl çalıştığını göster.
+Fonksiyonel mekanizmalar, state transition'lar, process'ler, event handling ve veri dönüşümleri yer alabilir.
+LEVEL 4 — Execution & Communication Flows
+Sistemlerin çalışma sırasını gösteren sequence ve data-flow diyagramları üret.
+Ana akışları başlangıçtan sonuca bağla.
+LEVEL 5 — Unified Final System Map
+Önceki bütün haritaları anlamlı biçimde birbirine bağlayan nihai navigasyon haritasını oluştur.
+Bu grafik sistemin tek ve eksiksiz resmi olduğunu iddia etmemeli; ayrıntılı grafiklere açılan merkezi mimari indeks olmalı.
+Devasa, okunamayan tek bir bağlantı yığını üretme.
+Her ana bileşenden ilgili alt sistem grafiğine ve kaynak koduna ulaşılabilmeli.
+Mermaid, Graphviz, SVG veya uygun bir grafik formatı kullan.
+Grafiklerde hiyerarşi, bağımlılık, çağrı akışı, veri akışı ve güven sınırı ilişkilerini farklı çizgi/etiketlerle ayır.
+
+10. PROJE TÜRÜNE UYARLANABİLİRLİK
+Sabit bir web uygulaması mimarisi varsayma.
+Bir oyun projesi inceleniyorsa game loop, scene, entity/component, physics, rendering, animation, asset pipeline, save/load ve multiplayer mimarilerini keşfet.
+Mobil projede navigation, lifecycle, native bridges, offline storage, background services ve platform katmanlarını keşfet.
+Web/SaaS projelerinde frontend, backend, API, state, authentication, data, workers ve infrastructure haritalarını çıkar.
+AI projelerinde model, agent, context, memory, tools, MCP, orchestration, provider ve execution ilişkilerini göster.
+Blockchain projelerinde wallet, identity, contracts, signing, RPC, transaction lifecycle ve chain adapters ilişkilerini göster.
+Bu kategoriler yalnızca örnektir.
+Projenin gerçek alanına özel mimari mekanizmaları otomatik tanımla.
+
+11. KANIT VE BELİRSİZLİK
+Bütün mimari ilişkileri mümkün olduğunca kaynak kod üzerinden belirle.
+Her önemli düğüm ve bağlantı için:
+* Kaynak dosya
+* İlgili sınıf/fonksiyon/modül
+* İlişki tipi
+* Kanıt türü
+* Güven düzeyi
+kaydet.
+Kanıt türleri:
+* Static source
+* Configuration
+* Build/registration
+* Test evidence
+* Runtime observation
+* Documentation
+* Inference
+* Unknown
+Runtime veya production ortamına erişim yoksa kaynak koddan gördüklerini gerçek çalışan sistemin kesin durumu olarak sunma.
+Dokümanlarla kaynak kod farklıysa ikisini ayrı göster.
+Her bilinmeyeni açık şekilde belirt.
+
+12. ZORUNLU TESLİM ÇIKTILARI
+A. System Architecture Atlas
+Bütün mimarileri ve ilişkilerini içeren, görsel ağırlıklı ana rapor.
+B. Hierarchical System Inventory
+Proje → Uygulama → Mimari → Servis → Modül → Bileşen hiyerarşisi.
+C. Component Catalog
+Her bileşenin kimliği, görevi, konumu, girdileri, çıktıları, kullandığı ve kendisini kullanan sistemler.
+D. Dependency & Communication Map
+Bütün önemli yapısal bağımlılıklar, runtime iletişim ilişkileri ve veri akışları.
+E. Internal Mechanism Catalog
+Her önemli mimarinin kendi iç işleyişini açıklayan ayrıntılı katalog ve grafikler.
+F. Functional Flow Atlas
+Ana kullanıcı ve sistem işlemlerinin uçtan uca akış haritaları.
+G. Technology & Infrastructure Map
+Teknoloji yığını, runtime'lar, veri sistemleri, container'lar, network'ler ve deployment ilişkileri.
+H. Structural Observations
+İnceleme sırasında görülen legacy, duplicate, sahipsiz veya belirsiz alanların kısa gözlem listesi. Bu bölüm ayrı hata avcılığına dönüşmemeli.
+I. System Statistics
+Kesin tanımlarla oluşturulmuş bütün sayısal envanter.
+J. Architecture Work Domains
+Proje haritasından türetilmiş mantıksal çalışma alanları.
+Her çalışma alanının kapsadığı bileşenleri ve diğer alanlarla ilişkisini belirt. Bu alanlar daha sonra bağımsız detaylı incelemelere temel oluşturacak.
+K. Interactive or Navigable Master Map
+Mümkünse tıklanabilir, katmanlar arasında gezinilebilen ve kaynak koduna bağlanan ana mimari haritası.
+L. Machine-Readable Inventory
+Mümkün olan çıktıları JSON, CSV veya benzeri formatlarda dışa aktar.
+En az şu veri nesnelerini içersin:
+* nodes
+* relationships
+* hierarchy
+* flows
+* applications
+* services
+* modules
+* components
+* external_dependencies
+* evidence
+* unknowns
+
+13. ÇALIŞMA PROTOKOLÜ
+1. Önce repo kapsamını ve commit SHA'yı sabitle.
+2. Bütün repository yapısını keşfet.
+3. Mimari hiyerarşiyi çıkar.
+4. Bileşenlerin görevlerini belirle.
+5. Bağımlılıkları ve iletişim ilişkilerini çıkar.
+6. İç mekanizmaları incele.
+7. Ana çalışma akışlarını takip et.
+8. Sistem haritalarını oluştur.
+9. Grafiklerle envanter arasındaki tutarlılığı kontrol et.
+10. Bütün sonuçları tek bir navigasyonu kolay mimari atlas içinde birleştir.
+Çok büyük projelerde analizi mimari alanlara böl ve kapsam takibi tut.
+Her dosyayı satır satır açıklamaya çalışma. Bunun yerine bütün bileşenleri kapsayan envanter oluştur ve sistemi anlamak için gerekli mekanizmaları yeterli derinlikte takip et.
+Bağımsız alanlarda alt ajanlar kullanılabilir. Bulgular ortak şemada birleştirilmeli ve tekrarlar giderilmelidir.
+Süre veya bağlam sınırı nedeniyle bir alan incelenemediyse onu eksiksiz incelenmiş gibi gösterme.
+
+14. KESİN SINIRLAR
+Bu görev sırasında:
+* Kod değiştirme.
+* Bug fix yapma.
+* Refactor yapma.
+* Sistemi yeniden inşa etme.
+* Gereksiz ağır testler çalıştırma.
+* Her endpoint'in çalıştığını kanıtlamaya çalışma.
+* Her unused öğeyi ayrıca doğrulamaya çalışma.
+* Derin güvenlik veya performans denetimine yönelme.
+* Production ortamında değişiklik yapma.
+* Görmediğin yapıları uydurma.
+* Raporu yalnızca README veya dosya isimlerine dayanarak hazırlama.
+Bir risk veya tutarsızlık doğal keşif sırasında ortaya çıkarsa kaydet, ancak mimari keşif hedefinden sapma.
+
+15. NİHAİ BAŞARI KRİTERİ
+Çalışma bittiğinde aşağıdaki soruların cevapları açık olmalı:
+Ne var?
+Projede hangi sistemler, mimariler, servisler, modüller ve mekanizmalar bulunuyor?
+Nerede?
+Her yapı hangi uygulama, katman ve kaynak konumunda?
+Ne yapıyor?
+Her sistemin ve alt mekanizmanın sorumluluğu ne?
+Neye bağlı?
+Her bileşen hangi sistemleri kullanıyor ve hangi sistemler tarafından kullanılıyor?
+Nasıl çalışıyor?
+Bileşenler hangi sırayla, hangi tetikleyicilerle ve hangi veri akışlarıyla birlikte çalışıyor?
+Bütünü nasıl oluşturuyorlar?
+Bütün sistemler nasıl tek bir çalışan ürün meydana getiriyor?
+Neler belirsiz?
+Hangi bağlantılar ve davranışlar yalnızca kaynak kodundan kesinleştirilemiyor?
+Nasıl takip edilecek?
+Sistem gelecekte hangi bağımsız mimari alanlar üzerinden incelenip geliştirilebilecek?
+SON TALİMAT
+Bana projenin mevcut hâlinin tam mimari röntgenini çıkar.
+Bu çalışma projenin sorunlarını düzeltmek için değil, projenin bütünüyle anlaşılmasını sağlamak içindir.
+Önce büyük resmi göster. Ardından katman katman derinleş. Her mimarinin iç mekanizmasını açıkla. Bütün bileşenleri birbirine bağla. Son olarak bütün sistemin tek bir navigasyonu kolay mimari atlasını oluştur.
+Hedef: Sisteme tepeden bakabilmek, herhangi bir alt sisteme inebilmek, hangi parçanın ne yaptığını ve bütün diğer parçalarla nasıl çalıştığını açıkça görebilmek.
+Bu çalışmanın sonucunda projeyi geliştiren kişi, projedeki bütün mimari alanları yönetebilecek düzeyde yapısal bilgiye sahip olmalıdır.

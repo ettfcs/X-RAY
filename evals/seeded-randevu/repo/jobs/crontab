@@ -1,0 +1,8 @@
+# Installed as /etc/cron.d/randevu on the export VM.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+MAILTO=""
+
+# m h dom mon dow user command
+15 2 * * * randevu set -a; . /etc/randevu/export.env; set +a; /usr/bin/python3 /opt/randevu/jobs/nightly_export.py >> /var/log/randevu/export.log 2>&1
+40 2 * * 0 randevu /opt/randevu/jobs/rotate_exports.sh >> /var/log/randevu/rotate.log 2>&1

@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Launcher: `ln -s <framework>/bin/xray ~/.local/bin/xray` (or run ./install.sh)."""
+import os
+import sys
+
+TOOLS = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "tools")
+sys.path.insert(0, TOOLS)
+import xray  # noqa: E402
+
+sys.exit(xray.main())

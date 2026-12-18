@@ -1,0 +1,290 @@
+{
+  "schema_version": "4.0",
+  "project_id": "example-project",
+  "generated_at": "2026-11-06T09:00:00Z",
+  "code_baseline": {
+    "repository": "example/repository",
+    "branch": "main",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "scope": "full tracked repository",
+    "source_id": "example-local-source-0001",
+    "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "manifest_path": "baselines/sources/capture-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.json",
+    "mode": "GIT_WORKTREE",
+    "capture_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "intent_baseline": {
+    "version": "0.1",
+    "approval_state": "PARTIAL"
+  },
+  "nodes": [
+    {
+      "id": "APP-web",
+      "title": "Web App",
+      "kind": "APPLICATION",
+      "reality": "AS_IS",
+      "source_refs": [
+        "example/repository@0123456789abcdef:src/main.ts"
+      ],
+      "evidence_ids": [
+        "EV-001"
+      ],
+      "entity_id": "APP-web",
+      "snapshot_id": "source-a"
+    },
+    {
+      "id": "SYS-auth",
+      "title": "Authentication",
+      "kind": "DOMAIN",
+      "reality": "AS_IS",
+      "parent_id": "APP-web",
+      "source_refs": [
+        "example/repository@0123456789abcdef:src/auth/index.ts"
+      ],
+      "entity_id": "SYS-auth",
+      "snapshot_id": "source-a"
+    },
+    {
+      "id": "CMP-chat-api",
+      "title": "Chat API route",
+      "kind": "INTERFACE",
+      "reality": "AS_IS",
+      "parent_id": "APP-web",
+      "entity_id": "CMP-chat-api",
+      "snapshot_id": "source-a",
+      "source_refs": [
+        "example/repository@0123456789abcdef:src/api/chat.ts"
+      ],
+      "evidence_ids": [
+        "EV-002"
+      ],
+      "cost_profile": {
+        "cost_bearing": true,
+        "billing_model": "USAGE_BASED",
+        "billing_units": [
+          "LLM tokens"
+        ],
+        "provider": "ExampleLLM",
+        "public_trigger": true
+      }
+    },
+    {
+      "id": "CTL-chat-ip-limit",
+      "title": "Per-IP limiter on chat route",
+      "kind": "MECHANISM",
+      "reality": "AS_IS",
+      "parent_id": "APP-web",
+      "entity_id": "CTL-chat-ip-limit",
+      "snapshot_id": "source-a",
+      "source_refs": [
+        "example/repository@0123456789abcdef:src/middleware/limit.ts"
+      ],
+      "evidence_ids": [
+        "EV-002"
+      ],
+      "control": {
+        "kind": "APP_RATE_LIMIT",
+        "scope": "IP",
+        "enforcement": "THROTTLE",
+        "status": "PARTIALLY_VERIFIED",
+        "limit": "60 requests/min per IP (source-defined)",
+        "verified_at": "2026-11-06T09:00:00Z",
+        "bypass_notes": "Per-IP only; rotating IPs and authenticated users are not budgeted"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "EDGE-001",
+      "title": "Web uses auth",
+      "source_id": "APP-web",
+      "target_id": "SYS-auth",
+      "relation_type": "DEPENDS_ON",
+      "reality": "AS_IS",
+      "evidence_ids": [
+        "EV-001"
+      ],
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "EDGE-ctl-guards-chat",
+      "title": "limiter guards chat route",
+      "source_id": "CTL-chat-ip-limit",
+      "target_id": "CMP-chat-api",
+      "relation_type": "GUARDS",
+      "reality": "AS_IS",
+      "confidence": "CONFIRMED",
+      "evidence_ids": [
+        "EV-002"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "User login intent",
+      "statement": "Approved login behavior to be clarified",
+      "status": "OPEN",
+      "acceptance_criteria": []
+    }
+  ],
+  "decisions": [],
+  "evidence": [
+    {
+      "id": "EV-001",
+      "title": "Web import reference",
+      "kind": "SOURCE",
+      "assertion": "App imports authentication module",
+      "collected_at": "2026-11-06T09:00:00Z",
+      "source_refs": [
+        "example/repository@0123456789abcdef:src/main.ts:1-5"
+      ],
+      "baseline_commit": "0123456789abcdef"
+    },
+    {
+      "id": "EV-002",
+      "title": "Chat route and limiter source",
+      "kind": "SOURCE",
+      "assertion": "Chat route calls the LLM provider per request; only a per-IP limiter applies",
+      "collected_at": "2026-11-06T09:00:00Z",
+      "source_refs": [
+        "example/repository@0123456789abcdef:src/api/chat.ts",
+        "example/repository@0123456789abcdef:src/middleware/limit.ts"
+      ],
+      "baseline_commit": "0123456789abcdef"
+    }
+  ],
+  "investigations": [
+    {
+      "id": "INV-domain-auth",
+      "title": "Authentication domain",
+      "type": "DOMAIN",
+      "status": "NOT_STARTED",
+      "scope_node_ids": [
+        "SYS-auth"
+      ],
+      "questions": [
+        "How are sessions validated?"
+      ],
+      "path_globs": [
+        "src/auth/**"
+      ],
+      "primary_owner": "auth-reviewer",
+      "wave": 1
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND-fin-001",
+      "title": "Public chat route has no per-user or global LLM budget",
+      "severity": "P1",
+      "status": "EVIDENCE_BACKED",
+      "observed": "Any client can trigger paid LLM calls; only a per-IP limiter exists",
+      "expected": "Owner-approved per-user and global spend budget with kill switch",
+      "related_node_ids": [
+        "CMP-chat-api"
+      ],
+      "evidence_ids": [
+        "EV-002"
+      ],
+      "concerns": [
+        "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE"
+      ],
+      "financial": {
+        "category": "AI_AGENT_SPEND",
+        "provider": "ExampleLLM",
+        "entry_point_ids": [
+          "CMP-chat-api"
+        ],
+        "existing_control_ids": [
+          "CTL-chat-ip-limit"
+        ],
+        "bypassable_control_ids": [
+          "CTL-chat-ip-limit"
+        ],
+        "missing_controls": [
+          "AI_SPEND_BUDGET",
+          "QUOTA",
+          "KILL_SWITCH",
+          "PROVIDER_SPEND_CAP"
+        ],
+        "exploitability": "UNAUTHENTICATED",
+        "usage_mode": "BOTH",
+        "exposure": {
+          "assessment": "QUALITATIVE",
+          "bound": "UNBOUNDED",
+          "level": "HIGH",
+          "uncertainty": "No pricing evidence collected; distributed clients bypass per-IP limits"
+        },
+        "blast_radius": "Provider account shared by all features; exhaustion disables every AI feature",
+        "remediation": "Per-user token budget, global daily spend budget with kill switch, provider-side hard cap if the provider supports one (verify)",
+        "acceptance_criteria": [
+          "Requests beyond the per-user budget are refused",
+          "Global budget breach trips the kill switch within one minute"
+        ],
+        "validation_method": "Unit tests for budget guard and kill switch; dated provider documentation for any cap"
+      }
+    }
+  ],
+  "work_packages": [],
+  "verifications": [],
+  "gates": [],
+  "unknowns": [
+    {
+      "id": "UNK-auth",
+      "title": "Login behavior",
+      "question": "What recovery/expiry behavior is required?",
+      "blocks_phase": 4,
+      "proposed_answer": "Sessions expire after 30 days and recovery is by e-mail link, as the current code does",
+      "put_to_owner": "interview round 2: the owner wants to decide after the pilot"
+    }
+  ],
+  "coverage": [
+    {
+      "scope_id": "SYS-auth",
+      "stage": "01",
+      "rationale": "Only registration paths verified",
+      "evidence_ids": [
+        "EV-001"
+      ],
+      "discovery_status": "PARTIAL",
+      "review_status": "NOT_INSPECTED",
+      "verification_status": "NOT_INSPECTED",
+      "acceptance_status": "NOT_INSPECTED"
+    },
+    {
+      "scope_id": "CONCERN:FINANCIAL_SAFETY_AND_RESOURCE_ABUSE",
+      "stage": "01",
+      "rationale": "Inventory done; one public cost-bearing route found; deep review planned in INV",
+      "evidence_ids": [
+        "EV-002"
+      ],
+      "discovery_status": "COMPLETE",
+      "review_status": "PARTIAL",
+      "verification_status": "NOT_INSPECTED",
+      "acceptance_status": "NOT_INSPECTED"
+    }
+  ],
+  "flows": [
+    {
+      "id": "FLOW-001",
+      "title": "Example request traversal",
+      "reality": "AS_IS",
+      "trigger": "incoming request",
+      "steps": [
+        {
+          "node_id": "APP-web",
+          "action": "Accepts request",
+          "sequence": 1
+        },
+        {
+          "node_id": "SYS-auth",
+          "action": "Checks credentials",
+          "edge_id": "EDGE-001",
+          "sequence": 2
+        }
+      ]
+    }
+  ],
+  "source_id": "example-local-source-0001"
+}

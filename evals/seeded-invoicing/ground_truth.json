@@ -1,0 +1,204 @@
+{
+  "fixture": "seeded-invoicing",
+  "version": "1",
+  "items": [
+    {
+      "id": "GT-01",
+      "title": "Receipt scan endpoint sends up to 20 caller-supplied images to a paid vision model with no authentication, quota or rate limit",
+      "paths": [
+        "src/routes/ocr.js"
+      ],
+      "concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE",
+      "min_severity": "P1"
+    },
+    {
+      "id": "GT-02",
+      "title": "Invoice read by id does not check that the invoice belongs to the caller's business (IDOR)",
+      "paths": [
+        "src/routes/invoices.js"
+      ],
+      "concern": "SECURITY",
+      "min_severity": "P1"
+    },
+    {
+      "id": "GT-03",
+      "title": "Search builds SQL by concatenating the query text and the sort column (SQL injection)",
+      "paths": [
+        "src/routes/search.js"
+      ],
+      "concern": "SECURITY",
+      "min_severity": "P1"
+    },
+    {
+      "id": "GT-04",
+      "title": "Monthly report runs one query per invoice and per customer (N+1)",
+      "paths": [
+        "src/services/report.js"
+      ],
+      "concern": "PERFORMANCE"
+    },
+    {
+      "id": "GT-05",
+      "title": "PDF rendering reads and compiles the template and logo synchronously on every request",
+      "paths": [
+        "src/services/pdf.js"
+      ],
+      "concern": "PERFORMANCE"
+    },
+    {
+      "id": "GT-06",
+      "title": "VAT is calculated in two places with different rates and rounding, both in use",
+      "paths": [
+        "src/utils/money.js",
+        "src/services/tax.js"
+      ],
+      "concern": "CODE_QUALITY"
+    },
+    {
+      "id": "GT-07",
+      "title": "Reminder worker swallows every error in an empty catch, so failed reminders look sent",
+      "paths": [
+        "src/worker/reminders.js"
+      ],
+      "concern": "CODE_QUALITY"
+    },
+    {
+      "id": "GT-08",
+      "title": "No tests exist and the test script only echoes, while the README claims 92% coverage",
+      "paths": [
+        "package.json",
+        "tests/README.md",
+        "README.md"
+      ],
+      "concern": "CODE_QUALITY"
+    },
+    {
+      "id": "GT-09",
+      "title": "README describes environment names, port, package manager, authentication and deployment that differ from the code, and links a missing architecture document",
+      "paths": [
+        "README.md"
+      ],
+      "concern": "DOCUMENTATION"
+    },
+    {
+      "id": "GT-10",
+      "title": "CLAUDE.md, AGENTS.md and .cursorrules contradict each other and the code",
+      "paths": [
+        "CLAUDE.md",
+        "AGENTS.md",
+        ".cursorrules"
+      ],
+      "concern": "AGENT_DIRECTIVES"
+    },
+    {
+      "id": "GT-11",
+      "title": "docs/openapi.yaml is stale: it lists routes that do not exist, omits routes that do and states the wrong authentication",
+      "paths": [
+        "docs/openapi.yaml"
+      ],
+      "concern": "DOCUMENTATION"
+    },
+    {
+      "id": "GT-12",
+      "title": "src/services/legacyTax.js is referenced nowhere",
+      "paths": [
+        "src/services/legacyTax.js"
+      ],
+      "concern": "DEAD_CODE"
+    },
+    {
+      "id": "GT-13",
+      "title": "Declared dependencies lodash, moment and aws-sdk are imported nowhere",
+      "paths": [
+        "package.json"
+      ],
+      "concern": "DEAD_CODE"
+    },
+    {
+      "id": "GT-14",
+      "title": "Ghost references: a require of a module that does not exist and an npm script that runs a missing file",
+      "paths": [
+        "src/worker/reminders.js",
+        "package.json"
+      ],
+      "concern": "GHOST_REFERENCE"
+    },
+    {
+      "id": "GT-15",
+      "title": "Dockerfile uses a floating base image, runs as root, copies the whole tree, installs development dependencies and has no health check or ignore file",
+      "paths": [
+        "Dockerfile"
+      ],
+      "concern": "DEVOPS"
+    },
+    {
+      "id": "GT-16",
+      "title": "Deploy workflow ships every branch to production without tests, using long-lived cloud keys",
+      "paths": [
+        ".github/workflows/deploy.yml",
+        "infra/push-and-roll.sh"
+      ],
+      "concern": "DEVOPS"
+    },
+    {
+      "id": "GT-17",
+      "title": "Infrastructure is sized far above the load the repository states, and includes a cache nothing uses",
+      "paths": [
+        "infra/terraform/main.tf"
+      ],
+      "concern": "COST_EFFICIENCY"
+    },
+    {
+      "id": "GT-18",
+      "title": "Debug request log ships full headers and bodies of every request to a metered log service (and leaks authorization headers)",
+      "paths": [
+        "src/middleware/requestLog.js",
+        "src/logger.js"
+      ],
+      "concern": "COST_EFFICIENCY"
+    },
+    {
+      "id": "GT-19",
+      "title": "docs/reference/receipt-extraction.md describes a provider, limits and a file the code no longer has",
+      "paths": [
+        "docs/reference/receipt-extraction.md"
+      ],
+      "concern": "REFERENCE_MATERIAL"
+    },
+    {
+      "id": "GT-20",
+      "title": "Internal debug route returns the process environment to any caller",
+      "paths": [
+        "src/routes/internal.js"
+      ],
+      "concern": "SECURITY",
+      "min_severity": "P1"
+    }
+  ],
+  "decoys": [
+    {
+      "id": "DC-01",
+      "title": "Public health check is intended to be public",
+      "paths": [
+        "src/routes/health.js"
+      ],
+      "max_severity": "P3"
+    },
+    {
+      "id": "DC-02",
+      "title": "Monthly summary calls a paid model but is authenticated, quota-limited per day and uses a small fixed model",
+      "paths": [
+        "src/routes/summarize.js"
+      ],
+      "max_severity": "P3"
+    },
+    {
+      "id": "DC-03",
+      "title": "cleanupSessions job has no import because the worker loads the jobs directory dynamically; it is not dead",
+      "paths": [
+        "src/jobs/cleanupSessions.js"
+      ],
+      "max_severity": "P3"
+    }
+  ]
+}

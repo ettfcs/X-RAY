@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project runtime policy v3.0",
+  "type": "object",
+  "required": [
+    "version",
+    "policy_source",
+    "max_helper_agents",
+    "max_active_writers",
+    "max_independent_reviews_per_deliverable",
+    "helpers_may_delegate",
+    "allow_automatic_stage_advance",
+    "limits_are_upper_bounds_not_targets"
+  ],
+  "properties": {
+    "version": {
+      "const": "3.0"
+    },
+    "policy_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "max_helper_agents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_active_writers": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_independent_reviews_per_deliverable": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "helpers_may_delegate": {
+      "type": "boolean"
+    },
+    "allow_automatic_stage_advance": {
+      "const": false
+    },
+    "limits_are_upper_bounds_not_targets": {
+      "const": true
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,2 @@
+Use yarn. Use ES modules (import/export), never require().
+Indent with tabs. Prefer class-based services with dependency injection.

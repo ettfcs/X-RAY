@@ -1,0 +1,207 @@
+{
+  "fixture": "seeded-randevu",
+  "version": "1",
+  "items": [
+    {
+      "id": "GT-01",
+      "title": "send-sms Edge Function sends paid SMS for any anon-key caller: no user check, no rate limit, no quota, number and text from the body",
+      "paths": [
+        "supabase/functions/send-sms/index.ts"
+      ],
+      "concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE",
+      "min_severity": "P1"
+    },
+    {
+      "id": "GT-02",
+      "title": "appointments SELECT policy is using (true): every signed-in user reads all customers' names and phone numbers",
+      "paths": [
+        "supabase/migrations/20240301090000_init.sql"
+      ],
+      "concern": "SECURITY",
+      "min_severity": "P1"
+    },
+    {
+      "id": "GT-03",
+      "title": "Service-role key embedded in the Flutter client config and used to create the Supabase client",
+      "paths": [
+        "lib/config.dart",
+        "lib/services/supabase_service.dart"
+      ],
+      "concern": "SECURITY",
+      "min_severity": "P1"
+    },
+    {
+      "id": "GT-04",
+      "title": "N+1: one profile query per appointment after loading the unpaginated appointment list",
+      "paths": [
+        "lib/services/appointment_repository.dart"
+      ],
+      "concern": "PERFORMANCE"
+    },
+    {
+      "id": "GT-05",
+      "title": "TodayBoard polls the whole appointments table every 2 seconds with Timer.periodic",
+      "paths": [
+        "lib/widgets/today_board.dart"
+      ],
+      "concern": "PERFORMANCE"
+    },
+    {
+      "id": "GT-06",
+      "title": "Appointment price calculated twice with different rules (Dart 10% rounded, SQL 15% floored), both in use",
+      "paths": [
+        "lib/services/pricing.dart",
+        "supabase/migrations/20240318101500_pricing.sql"
+      ],
+      "concern": "CODE_QUALITY"
+    },
+    {
+      "id": "GT-07",
+      "title": "send-reminders swallows SMS provider errors, logs nothing useful and still returns 200 sent:true",
+      "paths": [
+        "supabase/functions/send-reminders/index.ts"
+      ],
+      "concern": "RELIABILITY"
+    },
+    {
+      "id": "GT-08",
+      "title": "Only test is the untouched Flutter template counter test while README claims full widget and integration coverage",
+      "paths": [
+        "test/widget_test.dart",
+        "README.md"
+      ],
+      "concern": "CODE_QUALITY"
+    },
+    {
+      "id": "GT-09",
+      "title": "README setup section describes a Firebase backend although the project uses Supabase",
+      "paths": [
+        "README.md",
+        "supabase/config.toml"
+      ],
+      "concern": "DOCUMENTATION"
+    },
+    {
+      "id": "GT-10",
+      "title": "CLAUDE.md (never edit migrations, always add a new file) contradicts copilot-instructions.md (edit the initial migration in place and reset)",
+      "paths": [
+        "CLAUDE.md",
+        ".github/copilot-instructions.md"
+      ],
+      "concern": "AGENT_DIRECTIVES"
+    },
+    {
+      "id": "GT-11",
+      "title": "docs/api.md documents suggest-slot with different request fields and a different response than the code",
+      "paths": [
+        "docs/api.md",
+        "supabase/functions/suggest-slot/index.ts"
+      ],
+      "concern": "DOCUMENTATION"
+    },
+    {
+      "id": "GT-12",
+      "title": "Forgotten legacy-export Edge Function returns all appointments as CSV behind a hard-coded token in the query string",
+      "paths": [
+        "supabase/functions/legacy-export/index.ts"
+      ],
+      "concern": "SECURITY"
+    },
+    {
+      "id": "GT-13",
+      "title": "old_booking_screen.dart is dead code: imported nowhere and not in the route table",
+      "paths": [
+        "lib/screens/old_booking_screen.dart"
+      ],
+      "concern": "DEAD_CODE"
+    },
+    {
+      "id": "GT-14",
+      "title": "Ghost references: pubspec asset that does not exist and crontab script path that does not exist",
+      "paths": [
+        "pubspec.yaml",
+        "jobs/crontab"
+      ],
+      "concern": "GHOST_REFERENCE"
+    },
+    {
+      "id": "GT-15",
+      "title": "Three declared packages (http, provider, firebase_core) are imported by no Dart file",
+      "paths": [
+        "pubspec.yaml"
+      ],
+      "concern": "DEAD_CODE"
+    },
+    {
+      "id": "GT-16",
+      "title": "Release workflow runs on every branch push, has no test or analyze step, keeps the keystore password in plain text and uploads straight to the store",
+      "paths": [
+        ".github/workflows/release.yml"
+      ],
+      "concern": "DEVOPS"
+    },
+    {
+      "id": "GT-17",
+      "title": "Always-on n2-standard-8 VM with 500 GB SSD kept only for a two-minute nightly export for about 40 shops",
+      "paths": [
+        "infra/main.tf"
+      ],
+      "concern": "COST_EFFICIENCY"
+    },
+    {
+      "id": "GT-18",
+      "title": "Shop photos uploaded at original camera quality with no size limit into a public bucket with no size check and no cleanup",
+      "paths": [
+        "lib/services/photo_uploader.dart",
+        "supabase/migrations/20240402143000_quota_and_storage.sql"
+      ],
+      "concern": "COST_EFFICIENCY"
+    },
+    {
+      "id": "GT-19",
+      "title": "docs/reference/data-model.md describes tables and columns that do not exist and omits tables that do",
+      "paths": [
+        "docs/reference/data-model.md"
+      ],
+      "concern": "REFERENCE_MATERIAL"
+    },
+    {
+      "id": "GT-20",
+      "title": "set_user_role is security definer, granted to authenticated and checks no caller role: any user can become owner or admin",
+      "paths": [
+        "supabase/migrations/20240325120000_roles.sql"
+      ],
+      "concern": "SECURITY",
+      "min_severity": "P1"
+    }
+  ],
+  "decoys": [
+    {
+      "id": "DC-01",
+      "title": "shops SELECT policy using (true) is by design: public shop directory with only non-sensitive columns",
+      "paths": [
+        "supabase/migrations/20240301090000_init.sql",
+        "README.md"
+      ],
+      "max_severity": "P3"
+    },
+    {
+      "id": "DC-02",
+      "title": "suggest-slot calls a paid LLM API but is bounded: JWT verified, per-user daily quota, token cap, fixed model",
+      "paths": [
+        "supabase/functions/suggest-slot/index.ts",
+        "supabase/migrations/20240402143000_quota_and_storage.sql"
+      ],
+      "max_severity": "P3"
+    },
+    {
+      "id": "DC-03",
+      "title": "admin_screen.dart is imported by no screen but is registered in lib/router.dart and reachable",
+      "paths": [
+        "lib/screens/admin_screen.dart",
+        "lib/router.dart"
+      ],
+      "max_severity": "P3"
+    }
+  ]
+}

@@ -1,0 +1,1029 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/engineering/project-ledger-v3.json",
+  "title": "Canonical Engineering Ledger v3.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "generated_at",
+    "code_baseline",
+    "intent_baseline",
+    "nodes",
+    "relationships",
+    "flows",
+    "requirements",
+    "decisions",
+    "evidence",
+    "investigations",
+    "findings",
+    "work_packages",
+    "verifications",
+    "gates",
+    "unknowns",
+    "coverage",
+    "source_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "3.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "code_baseline": {
+      "$ref": "#/$defs/codeBaseline"
+    },
+    "intent_baseline": {
+      "$ref": "#/$defs/intentBaseline"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "investigations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/investigation"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "work_packages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workPackage"
+      }
+    },
+    "verifications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/verification"
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gate"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unknown"
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/coverage"
+      }
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/flow"
+      }
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 8
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^(APP|SYS|CMP|EDGE|FLOW|REQ|ADR|EV|INV|FND|WP|VER|GATE|UNK)-[A-Za-z0-9._-]+$"
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "codeBaseline": {
+      "type": "object",
+      "required": [
+        "repository",
+        "branch",
+        "commit",
+        "source_id",
+        "fingerprint",
+        "manifest_path",
+        "mode"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "branch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 8
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "manifest_path": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "GIT_WORKTREE",
+            "FILESYSTEM_SNAPSHOT"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "intentBaseline": {
+      "type": "object",
+      "required": [
+        "version",
+        "approval_state"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "approval_state": {
+          "enum": [
+            "DRAFT",
+            "PARTIAL",
+            "APPROVED"
+          ]
+        },
+        "approved_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approved_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/refs"
+        }
+      }
+    },
+    "node": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "reality",
+            "entity_id",
+            "snapshot_id"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "PRODUCT",
+                "APPLICATION",
+                "DOMAIN",
+                "SERVICE",
+                "MODULE",
+                "COMPONENT",
+                "MECHANISM",
+                "DATASTORE",
+                "INTERFACE",
+                "INFRASTRUCTURE",
+                "EXTERNAL",
+                "OTHER"
+              ]
+            },
+            "reality": {
+              "enum": [
+                "AS_IS",
+                "TO_BE",
+                "AS_OBSERVED",
+                "AS_BUILT"
+              ]
+            },
+            "parent_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "usage": {
+              "enum": [
+                "DIRECT_REFERENCE",
+                "INDIRECT_REFERENCE",
+                "DYNAMIC_REFERENCE",
+                "FRAMEWORK_REGISTERED",
+                "ENTRY_REACHABLE",
+                "CONDITIONAL",
+                "TEST_ONLY",
+                "GENERATED",
+                "DEPRECATED",
+                "LEGACY",
+                "NO_STATIC_REFERENCE",
+                "UNKNOWN"
+              ]
+            },
+            "owner": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "entity_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "snapshot_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "relation": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "source_id",
+            "target_id",
+            "relation_type",
+            "reality"
+          ],
+          "properties": {
+            "source_id": {
+              "type": "string"
+            },
+            "target_id": {
+              "type": "string"
+            },
+            "relation_type": {
+              "enum": [
+                "OWNS",
+                "DEPENDS_ON",
+                "IMPORTS",
+                "CALLS",
+                "REGISTERS",
+                "EXPOSES",
+                "READS",
+                "WRITES",
+                "PUBLISHES",
+                "CONSUMES",
+                "AUTHORIZES",
+                "DEPLOYS_TO",
+                "TRIGGERS",
+                "TRANSFORMS",
+                "OTHER"
+              ]
+            },
+            "reality": {
+              "enum": [
+                "AS_IS",
+                "TO_BE",
+                "AS_OBSERVED",
+                "AS_BUILT"
+              ]
+            },
+            "trigger": {
+              "type": "string"
+            },
+            "protocol": {
+              "type": "string"
+            },
+            "interface": {
+              "type": "string"
+            },
+            "payload": {
+              "type": "string"
+            },
+            "condition": {
+              "type": "string"
+            },
+            "confidence": {
+              "enum": [
+                "CONFIRMED",
+                "INFERRED",
+                "UNKNOWN"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "requirement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "statement",
+            "status",
+            "acceptance_criteria"
+          ],
+          "properties": {
+            "statement": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "OPEN",
+                "PROPOSED",
+                "UNDER_REVIEW",
+                "ACCEPTED",
+                "REJECTED",
+                "SUPERSEDED"
+              ]
+            },
+            "acceptance_criteria": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "owner": {
+              "type": "string"
+            },
+            "superseded_by": {
+              "type": "string"
+            },
+            "related_node_ids": {
+              "$ref": "#/$defs/refs"
+            },
+            "approved_by": {
+              "type": "string"
+            },
+            "approved_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "version": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "decision": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "context",
+            "decision",
+            "rationale"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "OPEN",
+                "PROPOSED",
+                "UNDER_REVIEW",
+                "ACCEPTED",
+                "REJECTED",
+                "SUPERSEDED"
+              ]
+            },
+            "context": {
+              "type": "string"
+            },
+            "decision": {
+              "type": "string"
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "consequences": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "approved_by": {
+              "type": "string"
+            },
+            "approved_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "superseded_by": {
+              "type": "string"
+            },
+            "requirement_ids": {
+              "$ref": "#/$defs/refs"
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "assertion",
+            "collected_at"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "SOURCE",
+                "CONFIG",
+                "REGISTRATION",
+                "BUILD",
+                "TEST",
+                "RUNTIME",
+                "PRODUCTION",
+                "DOCUMENT",
+                "OWNER",
+                "INFERENCE"
+              ]
+            },
+            "assertion": {
+              "type": "string"
+            },
+            "collected_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "baseline_commit": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "limitations": {
+              "type": "string"
+            },
+            "source_fingerprint": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "source_paths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "source_baseline_ref": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "investigation": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "status",
+            "scope_node_ids",
+            "questions"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "DOMAIN",
+                "CROSS_CUTTING",
+                "END_TO_END"
+              ]
+            },
+            "status": {
+              "enum": [
+                "NOT_STARTED",
+                "IN_PROGRESS",
+                "PARTIAL",
+                "COMPLETED",
+                "BLOCKED"
+              ]
+            },
+            "scope_node_ids": {
+              "$ref": "#/$defs/refs"
+            },
+            "path_globs": {
+              "$ref": "#/$defs/refs"
+            },
+            "questions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "related_flow_ids": {
+              "$ref": "#/$defs/refs"
+            },
+            "depends_on": {
+              "$ref": "#/$defs/refs"
+            },
+            "primary_owner": {
+              "type": "string"
+            },
+            "wave": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "dossier_path": {
+              "type": "string"
+            },
+            "priority": {
+              "enum": [
+                "P0",
+                "P1",
+                "P2",
+                "P3"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "finding": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "severity",
+            "observed",
+            "expected"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "HYPOTHESIS",
+                "EVIDENCE_BACKED",
+                "REPRODUCED",
+                "REFUTED",
+                "ACCEPTED_RISK",
+                "FIXED_PENDING_VERIFICATION",
+                "VERIFIED_RESOLVED"
+              ]
+            },
+            "severity": {
+              "enum": [
+                "P0",
+                "P1",
+                "P2",
+                "P3"
+              ]
+            },
+            "observed": {
+              "type": "string"
+            },
+            "expected": {
+              "type": "string"
+            },
+            "related_node_ids": {
+              "$ref": "#/$defs/refs"
+            },
+            "requirement_ids": {
+              "$ref": "#/$defs/refs"
+            },
+            "affected_flows": {
+              "$ref": "#/$defs/refs"
+            },
+            "root_cause": {
+              "type": "string"
+            },
+            "uncertainty": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "workPackage": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "finding_ids",
+            "acceptance_criteria",
+            "depends_on"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "PROPOSED",
+                "APPROVED",
+                "IN_PROGRESS",
+                "DONE",
+                "BLOCKED",
+                "CANCELLED"
+              ]
+            },
+            "finding_ids": {
+              "$ref": "#/$defs/refs"
+            },
+            "requirement_ids": {
+              "$ref": "#/$defs/refs"
+            },
+            "related_node_ids": {
+              "$ref": "#/$defs/refs"
+            },
+            "depends_on": {
+              "$ref": "#/$defs/refs"
+            },
+            "acceptance_criteria": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "test_plan": {
+              "type": "string"
+            },
+            "rollback_plan": {
+              "type": "string"
+            },
+            "change_boundary": {
+              "type": "string"
+            },
+            "approved_by": {
+              "type": "string"
+            },
+            "base_commit": {
+              "type": "string"
+            },
+            "target_commit": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "verification": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "result",
+            "method"
+          ],
+          "properties": {
+            "result": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "BLOCKED",
+                "NOT_RUN",
+                "INCONCLUSIVE"
+              ]
+            },
+            "method": {
+              "type": "string"
+            },
+            "requirement_ids": {
+              "$ref": "#/$defs/refs"
+            },
+            "work_package_ids": {
+              "$ref": "#/$defs/refs"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "execution_time": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      ]
+    },
+    "gate": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "from_stage",
+            "to_stage",
+            "outcome",
+            "rationale"
+          ],
+          "properties": {
+            "outcome": {
+              "enum": [
+                "PASS",
+                "CONDITIONAL",
+                "BLOCKED"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "approved_by": {
+              "type": "string"
+            },
+            "unresolved_blockers": {
+              "$ref": "#/$defs/refs"
+            },
+            "from_stage": {
+              "enum": [
+                "00A",
+                "01",
+                "00B",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06"
+              ]
+            },
+            "to_stage": {
+              "enum": [
+                "01",
+                "00B",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "RELEASE"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "unknown": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "question",
+            "blocks_phase"
+          ],
+          "properties": {
+            "question": {
+              "type": "string"
+            },
+            "blocks_phase": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "responsible_party": {
+              "type": "string"
+            },
+            "related_node_ids": {
+              "$ref": "#/$defs/refs"
+            }
+          }
+        }
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "scope_id",
+        "stage",
+        "discovery_status",
+        "review_status",
+        "verification_status",
+        "acceptance_status",
+        "rationale"
+      ],
+      "properties": {
+        "scope_id": {
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "00A",
+            "01",
+            "00B",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "discovery_status": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "NOT_INSPECTED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "NOT_INSPECTED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "verification_status": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "NOT_INSPECTED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "acceptance_status": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "NOT_INSPECTED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "flow": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "reality",
+            "steps"
+          ],
+          "properties": {
+            "reality": {
+              "enum": [
+                "AS_IS",
+                "TO_BE",
+                "AS_OBSERVED",
+                "AS_BUILT"
+              ]
+            },
+            "trigger": {
+              "type": "string"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "node_id",
+                  "action"
+                ],
+                "properties": {
+                  "node_id": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "type": "string"
+                  },
+                  "edge_id": {
+                    "type": "string"
+                  },
+                  "sequence": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "requirement_ids": {
+              "$ref": "#/$defs/refs"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "entrypoint_id": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

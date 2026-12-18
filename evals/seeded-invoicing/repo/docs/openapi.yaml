@@ -1,0 +1,18 @@
+openapi: 3.0.3
+info: { title: Faturaci API, version: 1.1.0 }
+paths:
+  /v1/invoices:
+    get: { summary: List invoices of the signed-in business, security: [{ bearer: [] }] }
+    post: { summary: Create invoice, security: [{ bearer: [] }] }
+  /v1/invoices/{id}:
+    get: { summary: Get one invoice, security: [{ bearer: [] }] }
+  /v1/customers:
+    get: { summary: List customers, security: [{ bearer: [] }] }
+    post: { summary: Create customer, security: [{ bearer: [] }] }
+  /v1/customers/{id}:
+    delete: { summary: Delete customer, security: [{ bearer: [] }] }
+  /v1/receipts/scan:
+    post: { summary: Upload a receipt image and get extracted fields, security: [{ bearer: [] }] }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }

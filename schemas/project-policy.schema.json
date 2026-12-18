@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project runtime policy v4.0 (additive 5.2-5.4 fields)",
+  "type": "object",
+  "required": [
+    "version",
+    "policy_source",
+    "max_helper_agents",
+    "max_active_writers",
+    "max_independent_reviews_per_deliverable",
+    "helpers_may_delegate",
+    "allow_automatic_stage_advance",
+    "limits_are_upper_bounds_not_targets"
+  ],
+  "properties": {
+    "version": {
+      "const": "4.0"
+    },
+    "policy_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "max_helper_agents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_active_writers": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_independent_reviews_per_deliverable": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "helpers_may_delegate": {
+      "type": "boolean"
+    },
+    "allow_automatic_stage_advance": {
+      "const": false
+    },
+    "limits_are_upper_bounds_not_targets": {
+      "const": true
+    },
+    "profile": {
+      "enum": [
+        "FULL",
+        "LITE",
+        "QUICK"
+      ]
+    },
+    "approval_enforcement": {
+      "enum": [
+        "ENFORCED",
+        "LEGACY"
+      ]
+    },
+    "approval_signing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "NONE",
+            "SSH"
+          ]
+        },
+        "allowed_signers_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "principal": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "SSH"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "mode",
+          "allowed_signers_path",
+          "principal"
+        ]
+      }
+    },
+    "required_concerns": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]{2,60}$"
+      },
+      "description": "Concerns that must have a CONCERN:<NAME> coverage record (COMPLETE or NOT_APPLICABLE with rationale) before a 06->RELEASE PASS. FINANCIAL_SAFETY_AND_RESOURCE_ABUSE is always required."
+    },
+    "owner_channel": {
+      "enum": [
+        "TERMINAL",
+        "CHAT"
+      ],
+      "description": "TERMINAL (default): owner decisions are typed by the owner in their own terminal. CHAT: an orchestrating agent session may record what the owner said in conversation (`--relayed`); such records carry assurance RELAYED_CHAT."
+    }
+  },
+  "additionalProperties": false
+}

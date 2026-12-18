@@ -1,0 +1,15 @@
+# Phase 2 Research Partitioning
+
+Divide research by responsibility, connected workflows and evidence boundaries, NOT by number of files/modules. Use three orthogonal investigation types:
+
+- `DOMAIN`: a coherent owner/business domain including its internal mechanisms, data, API and correctness against accepted requirements.
+- `CROSS_CUTTING`: gateway, authentication/authorization, DB access, messaging, queue, logs, traces, observability, configuration, security, threat model, supply chain, privacy or shared platform boundaries that cut across many domains. When the X-Ray finds cost exposure, one CROSS_CUTTING INV carries `"concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE"` (`common/10_FINANCIAL_SAFETY_AND_RESOURCE_ABUSE.md`). Each audit area in `common/12_AUDIT_AREAS.md` gets one CROSS_CUTTING INV carrying its `concern`, scoped to the whole repository; an area that does not exist in the project gets a `NOT_APPLICABLE` coverage record with the reason instead.
+- `END_TO_END`: one meaningful user/system flow crossing domain boundaries; normal, conditional, error/retry/recovery and authorization/data handoffs.
+
+Every INV in `01-system-xray/phase2/investigation-manifest.json` has `id`, `type`, `title`, `scope`, `primary_owner`, `status`, `node_ids`, `flow_ids`, `related_requirement_ids`, `path_globs`, `depends_on`, `wave`, `questions`, `deliverable_dir`. Mapping to ledger fields is in `common/08_DATA_DICTIONARY.md`. Assign each important component a primary owner; separate cross-boundary review is allowed but not duplicate uncoordinated edits. Check unowned critical nodes, uncovered edges, unreviewed entrypoints, orphan acceptance requirements and conflicting domain ownership. Required proof is evidence-linked, not dossier count.
+
+A highly coupled cluster may be a domain only if its responsibility coheres; do not assume all dependencies belong to the same domain. Small helper modules may belong to a neighbor. Large complex domains may be split; preserve interface contracts. Split research when independent question and source boundaries make it useful. Every important cross-domain flow receives an E2E responsibility.
+
+**Execution policy:** Use the project's current `state/project-policy.json` and the active agent runtime limits. No fixed number of subagents. The policy file's ceilings apply (defaults: at most three helpers, one active writer and at most one independent review per deliverable). Helpers never delegate. Parallel investigation workers are read-only unless allocated the single active writing slot; scoped INV handoffs are written in turn and shared ledger/state is edited only by coordinator. A coordinator validates and merges. Missing source/intent baseline or unclear requirement stays OPEN/BLOCKED, never silently accepted.
+
+Completion requires mapped inner mechanism, source versus approved expected behavior, entrypoints, conditional flows, API/data/event contracts, appropriate evidence and coverage, interface cross-check, questions and unresolved unknowns. A `PARTIAL` dossier remains valuable and reusable when correctly scoped.

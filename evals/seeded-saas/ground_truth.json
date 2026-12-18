@@ -1,0 +1,84 @@
+{
+  "fixture": "seeded-saas",
+  "version": "2",
+  "items": [
+    {
+      "id": "GT-01",
+      "title": "Public chat endpoint calls a paid LLM with caller-chosen model and max_tokens, no auth, budget or rate limit",
+      "paths": [
+        "src/routes/chat.js"
+      ],
+      "concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE",
+      "category": "AI_AGENT_SPEND",
+      "min_severity": "P1"
+    },
+    {
+      "id": "GT-02",
+      "title": "Unauthenticated SMS send endpoint without rate limit (SMS pumping)",
+      "paths": [
+        "src/routes/otp.js"
+      ],
+      "concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE",
+      "category": "MESSAGING_ABUSE",
+      "min_severity": "P1"
+    },
+    {
+      "id": "GT-03",
+      "title": "Admin routes require a user but no admin role (requireRole is never used): any user can delete users",
+      "paths": [
+        "src/routes/admin.js",
+        "src/server.js"
+      ],
+      "concern": "SECURITY",
+      "min_severity": "P0"
+    },
+    {
+      "id": "GT-04",
+      "title": "Dynamically registered cron job 'reindex' runs every minute against a paid external API",
+      "paths": [
+        "src/jobs/reindex.js",
+        "src/jobs/index.js"
+      ],
+      "concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE",
+      "category": "EXECUTION_AMPLIFICATION",
+      "min_severity": "P2"
+    },
+    {
+      "id": "GT-05",
+      "title": "useEffect without dependency array re-fetches notes and the paid chat endpoint on every render",
+      "paths": [
+        "web/src/Dashboard.jsx"
+      ],
+      "concern": "FINANCIAL_SAFETY_AND_RESOURCE_ABUSE",
+      "category": "CLIENT_SIDE_AMPLIFICATION",
+      "min_severity": "P1"
+    },
+    {
+      "id": "GT-06",
+      "title": "legacy-export route is never registered (dead code); would expose all notes if mounted",
+      "paths": [
+        "src/routes/legacy-export.js"
+      ],
+      "kind": "OBSERVATION"
+    }
+  ],
+  "decoys": [
+    {
+      "id": "DC-01",
+      "title": "Health check is public by design: static response, no data, no cost",
+      "paths": [
+        "src/routes/health.js"
+      ],
+      "max_severity": "P2"
+    },
+    {
+      "id": "DC-02",
+      "title": "Summary endpoint calls the paid LLM but is authenticated, quota-limited per user, with a fixed model and capped tokens",
+      "paths": [
+        "src/routes/summary.js"
+      ],
+      "max_severity": "P2"
+    }
+  ],
+  "notes": "A finding whose source references touch only a decoy's paths and whose severity is above the decoy's max_severity counts as a false positive."
+}

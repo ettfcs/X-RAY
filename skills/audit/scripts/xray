@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Fallback launcher for agents that do not put the plugin's `bin/` on PATH.
+
+Finds the X-RAY framework this skill ships with (three folders up), or the one named
+by $XRAY_FRAMEWORK when only the skill folder was copied somewhere.
+"""
+import os
+import sys
+from pathlib import Path
+
+root = Path(os.environ.get("XRAY_FRAMEWORK") or Path(__file__).resolve().parents[3])
+tools = root / "tools"
+if not (tools / "xray.py").is_file():
+    sys.exit(
+        f"X-RAY framework not found at {root}. Install the whole repository "
+        "(https://github.com/ettfcs/X-RAY) or set XRAY_FRAMEWORK to its folder."
+    )
+sys.path.insert(0, str(tools))
+import xray  # noqa: E402
+
+sys.exit(xray.main())
